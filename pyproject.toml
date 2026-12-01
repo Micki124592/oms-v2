@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oms-v2"
+version = "0.1.0"
+description = "Wspólny serwer MCP i procedury operacyjne marketplace"
+requires-python = ">=3.11"
+dependencies = [
+  "cryptography>=43",
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+  "mcp>=1.20,<2",
+  "keyring>=25,<26",
+  "filelock>=3.16,<4",
+  "httpx>=0.27,<1",
+  "tzdata>=2025",
+  "jsonschema>=4.20,<5",
+]
+
+[project.scripts]
+oms = "oms.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["oms*", "admin_panel*", "remote_chat*", "chatwoot*"]
+
+[tool.setuptools.package-data]
+"oms.agent" = ["*.json"]
+"oms.integrations.empik" = ["*.json"]
+"oms.integrations.emag" = ["*.json"]
+"oms.integrations.erli" = ["*.json"]
+"oms.integrations.vonhalsky" = ["*.json"]
+
+"admin_panel" = ["static/*"]
+"remote_chat" = ["static/*"]

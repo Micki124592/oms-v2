@@ -1,0 +1,8 @@
+{
+  "offers": [
+    {"channel": "allegro", "account": "konto_testowe", "id": "oferta-1", "panel": "ono_plus", "product_id": "produkt-1", "model": "Terra", "variant": "czarny", "kind": "set", "quantity": 1, "components": [{"sku": "machine", "quantity": 1}, {"sku": "bottle", "quantity": 5}]}
+  ],
+  "products": [
+    {"panel": "ono_plus", "id": "produkt-1", "model": "Terra", "variant": "czarny", "kind": "set", "quantity": 1, "components": [{"sku": "machine", "quantity": 1}, {"sku": "bottle", "quantity": 4}]}
+  ]
+}

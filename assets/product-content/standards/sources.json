@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "source": "C:\\Users\\agnieszka\\Documents\\ChatGPT\\Asystent Allegro\\outputs\\instrukcja-agenta-allegro-2026-11-19\\INSTRUKCJA_I_DWA_PRZYKLADY.md",
+      "local_copy": "assets/product-content/standards/INSTRUKCJA_I_DWA_PRZYKLADY.md",
+      "role": "instruction_with_examples",
+      "sha256": "248c5939f5c2c6f9e0ce94ddbdb3040641adc32e56e570db9ad114eb336d0160",
+      "archived_at": "2026-11-19"
+    },
+    {
+      "source": "C:\\Users\\agnieszka\\.codex\\attachments\\6359bbf1-7efd-4e67-bc2f-e7ebf83a5744\\Wklejony tekst.txt",
+      "local_copy": "assets/product-content/standards/STANDARD_ZDJEC_PRODUKTOWYCH.md",
+      "role": "user_image_standard",
+      "sha256": "3a44b43c681c73cf432f81ad56bd5a90e0a2642b0944c87dae95b589f63a027b",
+      "archived_at": "2026-11-19"
+    },
+    {
+      "source": "C:\\Users\\AGNIES~1\\AppData\\Local\\Temp\\codex-clipboard-1284f1c3-67ec-4f8b-a65a-103ef5972c3d.png",
+      "local_copy": "assets/product-content/references/2026-11-19-uklad-opisu.png",
+      "role": "layout_reference_only",
+      "sha256": "ea9935803c8b7a7010669023b4279dc467ab2987fa10255331c399fcdf849ccf",
+      "archived_at": "2026-11-19"
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+[
+  {
+    "source": "allegro_mcp/__init__.py",
+    "destination": "oms/integrations/allegro/__init__.py",
+    "source_sha256": "3176f972b5fbfed51df2e898ba51464947b81dcada22414919a58bed3ac94a52",
+    "destination_sha256": "3176f972b5fbfed51df2e898ba51464947b81dcada22414919a58bed3ac94a52"
+  },
+  {
+    "source": "allegro_mcp/core.py",
+    "destination": "oms/integrations/allegro/core.py",
+    "source_sha256": "cc478746e467ee6f4aeca6c051e878d558b696838c4fb0ba87e76cc3ab2aaa2c",
+    "destination_sha256": "d79332cbe31b852a228ac2a85d46c5e4ae00701a579a1c28a06d442ab8e9e0d6"
+  },
+  {
+    "source": "empik_mcp/__init__.py",
+    "destination": "oms/integrations/empik/__init__.py",
+    "source_sha256": "8a3a7d8c2d9c12777b1f9612d3b119a9346e36aed797605707580a1c96480b92",
+    "destination_sha256": "8a3a7d8c2d9c12777b1f9612d3b119a9346e36aed797605707580a1c96480b92"
+  },
+  {
+    "source": "empik_mcp/config.py",
+    "destination": "oms/integrations/empik/config.py",
+    "source_sha256": "13dc9d2fdd82d53077713599936f571cefc7a932726add24fa83a067b08c4a70",
+    "destination_sha256": "1e616ec496bf633cf9c26a49f741aeb7973483674eb0466eaa836248f14eaacf"
+  },
+  {
+    "source": "empik_mcp/gateway.py",
+    "destination": "oms/integrations/empik/gateway.py",
+    "source_sha256": "cf1b9a911b49a587631feb6a69e0a8466880ef507acb0fb248efdc75b33bbca7",
+    "destination_sha256": "c579d57debd3470c7553af602aef9cc49424a84c1a7d8c89d9b3f7f18184713e"
+  },
+  {
+    "source": "empik_mcp/operations.json",
+    "destination": "oms/integrations/empik/operations.json",
+    "source_sha256": "f4e667989006b2c9cefa07274b6257a394929a92433c7a1dfdf144ced627f803",
+    "destination_sha256": "dc133a3480135fe4dbbec7a0744a7dba274a5ee1991d368b1ec84519159f5a78"
+  },
+  {
+    "source": "empik_mcp/schemas.json",
+    "destination": "oms/integrations/empik/schemas.json",
+    "source_sha256": "3ed40a798a147540957e14cc9de610f54d727c2c245f79a083577aa8d169eace",
+    "destination_sha256": "fc6f61eb1df993efde19c17246ec72e2c5ef6bd20291d7f9faf7eeb5be175c18"
+  },
+  {
+    "source": "empik_mcp/server.py",
+    "destination": "oms/integrations/empik/server.py",
+    "source_sha256": "b6a16f6060555574bddfaa488568f7f8cc7c41b04c25c750aa80aa61d7569fb4",
+    "destination_sha256": "b6a16f6060555574bddfaa488568f7f8cc7c41b04c25c750aa80aa61d7569fb4"
+  },
+  {
+    "source": "empik_mcp/__main__.py",
+    "destination": "oms/integrations/empik/configure.py",
+    "source_sha256": "1c426bc93294535cdd044f1b413f61fde5cbe508dfa002e5cd1c57fb06278ea3",
+    "destination_sha256": "1c426bc93294535cdd044f1b413f61fde5cbe508dfa002e5cd1c57fb06278ea3"
+  },
+  {
+    "source": "aliexpress_mcp/__init__.py",
+    "destination": "oms/integrations/aliexpress/__init__.py",
+    "source_sha256": "553b1ffff7592cfbac4a1600af86a871da4465b5f27b94d247a1e686cc17854f",
+    "destination_sha256": "553b1ffff7592cfbac4a1600af86a871da4465b5f27b94d247a1e686cc17854f"
+  },
+  {
+    "source": "aliexpress_mcp/core.py",
+    "destination": "oms/integrations/aliexpress/core.py",
+    "source_sha256": "d39283c58f42affc2461dd0087dd6710246c77cfd93fbefa2c8a43275f0c6d20",
+    "destination_sha256": "31aea736d98941743d9fed1a2d1c453dee4d6a0af1576a6d6d9a6e030d54016e"
+  },
+  {
+    "source": "aliexpress_mcp/server.py",
+    "destination": "oms/integrations/aliexpress/server.py",
+    "source_sha256": "c0fe732b4ab57e6d8f04c9e7043d93def97823d56eba5acba9aae80b58f0c3a0",
+    "destination_sha256": "c0fe732b4ab57e6d8f04c9e7043d93def97823d56eba5acba9aae80b58f0c3a0"
+  },
+  {
+    "source": "aliexpress_mcp/__main__.py",
+    "destination": "oms/integrations/aliexpress/configure.py",
+    "source_sha256": "5ead67ee0c2212b4af0ea0679c9bcbedbb1b891426d09d6c883451125e0ceca1",
+    "destination_sha256": "5ead67ee0c2212b4af0ea0679c9bcbedbb1b891426d09d6c883451125e0ceca1"
+  },
+  {
+    "source": "emag_mcp/__init__.py",
+    "destination": "oms/integrations/emag/__init__.py",
+    "source_sha256": "f5ce220ceeae9257f4ffdebecc203d4375901ab44ef5e9be6da8823573406c64",
+    "destination_sha256": "f5ce220ceeae9257f4ffdebecc203d4375901ab44ef5e9be6da8823573406c64"
+  },
+  {
+    "source": "emag_mcp/config.py",
+    "destination": "oms/integrations/emag/config.py",
+    "source_sha256": "f63bde4ed9a63f6f430fc8d14870d3862b5eba627346f5b965ca09d75ad6fcbd",
+    "destination_sha256": "e7545561c16eaaf4929da26e6a02b8fd6ebb5c0a3a14da2b7316a0115d23d036"
+  },
+  {
+    "source": "emag_mcp/gateway.py",
+    "destination": "oms/integrations/emag/gateway.py",
+    "source_sha256": "81e4b7adf0ac61250f4387db373ef67dea55f222f9ca15981a3745712743e967",
+    "destination_sha256": "0162e95176dafc23cf93096a18518dd7c884302d10d17f2fe7df9bd1ad0f27d9"
+  },
+  {
+    "source": "emag_mcp/registry.json",
+    "destination": "oms/integrations/emag/registry.json",
+    "source_sha256": "d9b4fd5b34509c25fef08e9974790ee8b4420982e94ec1af7ec4eb38bff0fe15",
+    "destination_sha256": "ff2efe890d97999af73bf6fca371115433692ca329e32600d5058264cb3d9fb8"
+  },
+  {
+    "source": "emag_mcp/server.py",
+    "destination": "oms/integrations/emag/server.py",
+    "source_sha256": "09eefb90d8f77f77eb3b1c6b4a4e5a32543cc38c4fe40b38cae2506687fe696f",
+    "destination_sha256": "09eefb90d8f77f77eb3b1c6b4a4e5a32543cc38c4fe40b38cae2506687fe696f"
+  },
+  {
+    "source": "emag_mcp/__main__.py",
+    "destination": "oms/integrations/emag/configure.py",
+    "source_sha256": "5d777cfc52dbb42b376b3fbbe097759eb5adcfa05042cef6a91fabaa5dbea773",
+    "destination_sha256": "5d777cfc52dbb42b376b3fbbe097759eb5adcfa05042cef6a91fabaa5dbea773"
+  },
+  {
+    "source": "erli_mcp/__init__.py",
+    "destination": "oms/integrations/erli/__init__.py",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "destination_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+    "source": "erli_mcp/config.py",
+    "destination": "oms/integrations/erli/config.py",
+    "source_sha256": "139f65e2348baf197c880f6ce68637bc1867d9e3bda6e7864c19623c0b84dde1",
+    "destination_sha256": "e373c6240cf7c127533d55093250ade980187d1216dfc8175208b01fcbc57cfd"
+  },
+  {
+    "source": "erli_mcp/gateway.py",
+    "destination": "oms/integrations/erli/gateway.py",
+    "source_sha256": "e6e8681a62af26f073264304e37d75ceb235418100a26619a5383406bc29ec76",
+    "destination_sha256": "eb41e485c112ecc6f8b42fc0c47accc6992e8a9e18b0f76ba4307182d3de7988"
+  },
+  {
+    "source": "erli_mcp/registry.json",
+    "destination": "oms/integrations/erli/registry.json",
+    "source_sha256": "ebd25649295159941727ace54294926a0bbbdef0efc59dde029630638033cc72",
+    "destination_sha256": "98417a461b5ce2d111d8851b47d507ba3d34ce6ce1d47f36f513252c1cff6b17"
+  },
+  {
+    "source": "erli_mcp/server.py",
+    "destination": "oms/integrations/erli/server.py",
+    "source_sha256": "b92454c5b8cdc0edc58f021ad064f107a7fccf9dccfa8e034a3d45648ec5d87b",
+    "destination_sha256": "b92454c5b8cdc0edc58f021ad064f107a7fccf9dccfa8e034a3d45648ec5d87b"
+  },
+  {
+    "source": "erli_mcp/__main__.py",
+    "destination": "oms/integrations/erli/configure.py",
+    "source_sha256": "5cb42d50eca576bba8b3004dd024b850a8a9c4d0890b9e577cd144fa7ab56abf",
+    "destination_sha256": "5cb42d50eca576bba8b3004dd024b850a8a9c4d0890b9e577cd144fa7ab56abf"
+  },
+  {
+    "source": "mediaexpert_mcp/__init__.py",
+    "destination": "oms/integrations/mediaexpert/__init__.py",
+    "source_sha256": "d0206b6a1f417745960e82983725a654482998fb6d18812e4b1fd195ea8248e7",
+    "destination_sha256": "d0206b6a1f417745960e82983725a654482998fb6d18812e4b1fd195ea8248e7"
+  },
+  {
+    "source": "mediaexpert_mcp/config.py",
+    "destination": "oms/integrations/mediaexpert/config.py",
+    "source_sha256": "d57f8954f96ba7ed96af6bf47bc8fbc971baf6e1f18c8c9c1182fcf9c81180de",
+    "destination_sha256": "cc994b27085501048604776bc0af9157cf6db5d3d784c5cd61fa0e18b14ef9e2"
+  },
+  {
+    "source": "mediaexpert_mcp/gateway.py",
+    "destination": "oms/integrations/mediaexpert/gateway.py",
+    "source_sha256": "8898dc3151ff3ab948130d88c6a05a2675b611d76b233e1c1485938d3e9d5f3d",
+    "destination_sha256": "856e7dea87bbe8a67dc5e408d00feab8a01fd8a470e466d34d7f9ed4a5fe5c05"
+  },
+  {
+    "source": "mediaexpert_mcp/server.py",
+    "destination": "oms/integrations/mediaexpert/server.py",
+    "source_sha256": "ed615201ea68465857c52400de60260a8096f742affb67bf63617af7eaa6ad69",
+    "destination_sha256": "26c908a60d5d60faa09609bac06c74354efe76dff539c0802d944a29eb059c78"
+  },
+  {
+    "source": "mediaexpert_mcp/__main__.py",
+    "destination": "oms/integrations/mediaexpert/configure.py",
+    "source_sha256": "bb9f97e379b41a2273993a5ff2cd718f728a8a9c14dfd764baf5b467203961fa",
+    "destination_sha256": "bb9f97e379b41a2273993a5ff2cd718f728a8a9c14dfd764baf5b467203961fa"
+  },
+  {
+    "source": "vonhalsky_mcp/__init__.py",
+    "destination": "oms/integrations/vonhalsky/__init__.py",
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "destination_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+  },
+  {
+    "source": "vonhalsky_mcp/config.py",
+    "destination": "oms/integrations/vonhalsky/config.py",
+    "source_sha256": "2ba6ec64701bfa3107d8e4fddf6fec7b64ff807d5e0585fa1d7f5dd932e65401",
+    "destination_sha256": "6240ef2981b8113c5937fe8952c5e943647c5c67dc7a4feafd0ecf3f265da40f"
+  },
+  {
+    "source": "vonhalsky_mcp/gateway.py",
+    "destination": "oms/integrations/vonhalsky/gateway.py",
+    "source_sha256": "bbf465024f4cbc27fc9bf797e0fc94efd5e35589a6a02aef054457dc987e42bd",
+    "destination_sha256": "ed466fb0f54021f02c909cabc06d66e1ef446d8863d30c8ae6b5c8f668cb54c6"
+  },
+  {
+    "source": "vonhalsky_mcp/operations.json",
+    "destination": "oms/integrations/vonhalsky/operations.json",
+    "source_sha256": "ec84246a81eb454b19cb580a1f533c8e14a83f391316b15d55b58b8c42379491",
+    "destination_sha256": "b0bd4986e047dd76114bfe99fb8ae041af6e1494b5b416da867fc32c8f0957a1"
+  },
+  {
+    "source": "vonhalsky_mcp/schemas.json",
+    "destination": "oms/integrations/vonhalsky/schemas.json",
+    "source_sha256": "a21be00026152362ede755ca8430632432f6d56f5cc0631e0eddc23cc4752fda",
+    "destination_sha256": "1533183a50c6dcea972e64918effd6d9a3000e18cf8d68a799e05319c408d6ea"
+  },
+  {
+    "source": "vonhalsky_mcp/server.py",
+    "destination": "oms/integrations/vonhalsky/server.py",
+    "source_sha256": "185e05725ba5ac2479a19641ba9a5cf41d2a3974b8e2e2c254dd521a0ea40aac",
+    "destination_sha256": "185e05725ba5ac2479a19641ba9a5cf41d2a3974b8e2e2c254dd521a0ea40aac"
+  },
+  {
+    "source": "vonhalsky_mcp/__main__.py",
+    "destination": "oms/integrations/vonhalsky/configure.py",
+    "source_sha256": "5a914d5925ebab7cfbc805a68097171244404c16996084709b69cbb369a6e775",
+    "destination_sha256": "5a914d5925ebab7cfbc805a68097171244404c16996084709b69cbb369a6e775"
+  },
+  {
+    "source": "sellasist_mcp/__init__.py",
+    "destination": "oms/integrations/sellasist/__init__.py",
+    "source_sha256": "d83e1c8b786570ce987996889309d9e9b73c076bb2ddf3c552fefb779328cfbf",
+    "destination_sha256": "d83e1c8b786570ce987996889309d9e9b73c076bb2ddf3c552fefb779328cfbf"
+  },
+  {
+    "source": "sellasist_mcp/core.py",
+    "destination": "oms/integrations/sellasist/core.py",
+    "source_sha256": "731273406ea4f3d4e837065fe5db7bdcacfc44ceab15d94e385714582d1e19b2",
+    "destination_sha256": "8f1ea93e0086792d51dbe4cc0bdebd924d2a93918ca90e827f6b8d401e479ad8"
+  },
+  {
+    "source": "sellasist_mcp/server.py",
+    "destination": "oms/integrations/sellasist/server.py",
+    "source_sha256": "d5960e334137cef9cf668e78aa1088e28d29011c98e14855e65fee36320eff3b",
+    "destination_sha256": "d5960e334137cef9cf668e78aa1088e28d29011c98e14855e65fee36320eff3b"
+  },
+  {
+    "source": "chatwoot_mcp/__init__.py",
+    "destination": "oms/integrations/chatwoot/__init__.py",
+    "source_sha256": "dbc9f0c0474bc50cbedf06bed33a3ca3b39212158f9dcab301d08d7ac05ad979",
+    "destination_sha256": "dbc9f0c0474bc50cbedf06bed33a3ca3b39212158f9dcab301d08d7ac05ad979"
+  },
+  {
+    "source": "chatwoot_mcp/client.py",
+    "destination": "oms/integrations/chatwoot/client.py",
+    "source_sha256": "634bcf55b7715be14093e4626a0f5376f6285b0c1c4e1ff56c66d5fa542a708a",
+    "destination_sha256": "938900de319140c7a10c953fc39b1aafcb691339ae0c60aad594165eab8bf265"
+  },
+  {
+    "source": "chatwoot_mcp/server.py",
+    "destination": "oms/integrations/chatwoot/server.py",
+    "source_sha256": "f3eedb1bececc6b6a64c52ec2a4c7aeb0613c18e740e5ef53fa471a684496b6c",
+    "destination_sha256": "f3eedb1bececc6b6a64c52ec2a4c7aeb0613c18e740e5ef53fa471a684496b6c"
+  },
+  {
+    "source": "oms_empik/__init__.py",
+    "destination": "oms/operations/catalog/__init__.py",
+    "source_sha256": "a3f380e8e8d44b9a79b46ab9759a9b21ab0f6674fc0cfa2a505974f726b7cf1e",
+    "destination_sha256": "e4aa62646447a049034e1928b08474127ce1153a923f974b62255eb9dad9fe50"
+  },
+  {
+    "source": "oms_empik/catalog.py",
+    "destination": "oms/operations/catalog/catalog.py",
+    "source_sha256": "bf4d7bfdefea61d6d2483d63f557b6cdca90cf72bb25c4785de2550f29b2c83e",
+    "destination_sha256": "bf4d7bfdefea61d6d2483d63f557b6cdca90cf72bb25c4785de2550f29b2c83e"
+  },
+  {
+    "source": "oms_empik/catalog_cli.py",
+    "destination": "oms/operations/catalog/catalog_cli.py",
+    "source_sha256": "b7914e391c0b59d90fb5cd059abfdcd3d07b73f006f652a77861692d7e0d39aa",
+    "destination_sha256": "b7914e391c0b59d90fb5cd059abfdcd3d07b73f006f652a77861692d7e0d39aa"
+  },
+  {
+    "source": "oms_empik/catalog_mapping.py",
+    "destination": "oms/operations/catalog/catalog_mapping.py",
+    "source_sha256": "913d0db700ac08b6986f5d135cbb8a986f95c6dcbcdcd13207469b755d990696",
+    "destination_sha256": "913d0db700ac08b6986f5d135cbb8a986f95c6dcbcdcd13207469b755d990696"
+  },
+  {
+    "source": "oms_empik/catalog_validation.py",
+    "destination": "oms/operations/catalog/catalog_validation.py",
+    "source_sha256": "c9593ce5118f88fd9ebcc109203d3ddaa4d98854ae8ac5edb80b2808aadecc99",
+    "destination_sha256": "8b3f9a8d401c4875fd18b1894b38af973eda3546be4e10e9d3087c9b1253e747"
+  },
+  {
+    "source": "oms_empik/catalog_workflow.py",
+    "destination": "oms/operations/catalog/catalog_workflow.py",
+    "source_sha256": "230a890af0389de47060c57c2faffe85431b12babef7b71cdb9dbb1bdb8129cd",
+    "destination_sha256": "230a890af0389de47060c57c2faffe85431b12babef7b71cdb9dbb1bdb8129cd"
+  },
+  {
+    "source": "oms_empik/cli.py",
+    "destination": "oms/operations/catalog/cli.py",
+    "source_sha256": "61690eee5408fa0c7d17084924ccf906ec886e034bc25160f0db7a999fb58734",
+    "destination_sha256": "48f9465e8c15147176af8030e156aa64fd5b14299c6dd7881e2ce2d8a814a112"
+  },
+  {
+    "source": "oms_empik/config.py",
+    "destination": "oms/settings.py",
+    "source_sha256": "40e305b5331626ddcfe9b4258d9f9f09fa54af236b28cc6db6159d42b6a1c7ee",
+    "destination_sha256": "87ff3e042df1e965048fec2c4510f4864cedb4496c643f861672ed4ea79e38b0"
+  },
+  {
+    "source": "oms_empik/empik.py",
+    "destination": "oms/operations/catalog/empik.py",
+    "source_sha256": "22cc412b160036ba976b938f6fd682576aaeb752851a68ec4fb7ba8d24816f60",
+    "destination_sha256": "22cc412b160036ba976b938f6fd682576aaeb752851a68ec4fb7ba8d24816f60"
+  },
+  {
+    "source": "oms_empik/empik_mapping.py",
+    "destination": "oms/operations/catalog/empik_mapping.py",
+    "source_sha256": "6ca745a6100450070bf74d1697865e18c8c246fc94d309c6018fc7f45419305c",
+    "destination_sha256": "6ca745a6100450070bf74d1697865e18c8c246fc94d309c6018fc7f45419305c"
+  },
+  {
+    "source": "oms_empik/empik_sync.py",
+    "destination": "oms/operations/catalog/empik_sync.py",
+    "source_sha256": "f5cf5fcff6bb3e67f564827db6be213ef3d7a60b339894e2a80569e0969fb448",
+    "destination_sha256": "f5cf5fcff6bb3e67f564827db6be213ef3d7a60b339894e2a80569e0969fb448"
+  },
+  {
+    "source": "oms_empik/http_client.py",
+    "destination": "oms/operations/catalog/http_client.py",
+    "source_sha256": "260d3bd2e76f794874e29e159270c2d8b8e8b2ef1c02c9c6fad8facfefa394a3",
+    "destination_sha256": "b65e4d10d1550c0f91329915db4a84cd7313ca400747320dbaab23786a33e424"
+  },
+  {
+    "source": "oms_empik/sellasist.py",
+    "destination": "oms/operations/catalog/sellasist.py",
+    "source_sha256": "ca8046a0be2d206b0ba8952af199fa7abc312bb954c1734fbea3cf654c23d9f7",
+    "destination_sha256": "a26d6ad1151c253956328403bfe0b1df84a4512a28711cadc9e49f5479b1cf32"
+  },
+  {
+    "source": "tests/test_allegro_mcp.py",
+    "destination": "tests/test_allegro_mcp.py",
+    "source_sha256": "e9a8cf7f86ffda73cb167b29bc4f516f334bb4c65fc84e95c63c3b7960dbd6d4",
+    "destination_sha256": "c2a4bb1e7dfbee3b79a1edd13e8f05145e4d50306bc994ec69726185d6dae15c"
+  },
+  {
+    "source": "tests/test_empik_mcp.py",
+    "destination": "tests/test_empik_mcp.py",
+    "source_sha256": "6482581516394889e343604749c688b92cadffb663c0f25a7bb2e2e51b928aff",
+    "destination_sha256": "f4c32e63cfb2fc770e04255e8f02f3a8f38f9176301c71fd1c8311b77a4a5b22"
+  },
+  {
+    "source": "tests/test_aliexpress_mcp.py",
+    "destination": "tests/test_aliexpress_mcp.py",
+    "source_sha256": "1e9c83810c989d986e32b74705378d9c51d38eda04e40138c52c2e15d5811a0f",
+    "destination_sha256": "2eb3d4599ea2592ed2d821b4549b9af866cd84883f1662013a1924d4ea5aa82d"
+  },
+  {
+    "source": "tests/test_emag_mcp.py",
+    "destination": "tests/test_emag_mcp.py",
+    "source_sha256": "0d2afc13bb5a80c4480ded37b2dff24ce0099361b71bf534e822e7806b06ff57",
+    "destination_sha256": "4929c9b60408036fe35f83623ebcd2701997350bb3990c48a48c20379264ca50"
+  },
+  {
+    "source": "tests/test_erli_mcp.py",
+    "destination": "tests/test_erli_mcp.py",
+    "source_sha256": "67b27eed1ffe09cbb8c979625e6a177d3c546410a76a2414bf67cba66b161bda",
+    "destination_sha256": "5eeeee3d3d6b96db442cb8a6fd059e844dbf7b83ee5b21700c3b071787aaa0ad"
+  },
+  {
+    "source": "tests/test_mediaexpert_mcp.py",
+    "destination": "tests/test_mediaexpert_mcp.py",
+    "source_sha256": "d06a9e4a6342806ee84ab494557f3b0b192b81ecc67f103a1fa0114269b2061b",
+    "destination_sha256": "ea486dc1f537df1e962c54a7b74d6d5235ef9727aa65128928e8c307eda96f4b"
+  },
+  {
+    "source": "tests/test_vonhalsky_mcp.py",
+    "destination": "tests/test_vonhalsky_mcp.py",
+    "source_sha256": "8cca394b20d8a4db1132ac83b4cd1d67d476c8115bccbd09c672b2a21b29025f",
+    "destination_sha256": "4af8f2f39de93c328efe61fab518b01ee4b09e9a605349cdbfdbda7e41543cdc"
+  },
+  {
+    "source": "tests/test_chatwoot_mcp.py",
+    "destination": "tests/test_chatwoot_mcp.py",
+    "source_sha256": "c31cf1150895bfb4bd44569f47ffaae8163ece2d26a6af38451a36dc13bb66e5",
+    "destination_sha256": "cd41d5ae4e05912260f70be9f7ebfd8391a5b92f5c16bc3164f5944920bc19ec"
+  },
+  {
+    "source": "tests/test_empik.py",
+    "destination": "tests/test_empik.py",
+    "source_sha256": "2fc821945688c477345248fc19e7f178ae72ff6bf322b763468c4ee68a054b99",
+    "destination_sha256": "68471fd74d0c1db1ad4f7f0e1069f7a75fe7d1f1ebb81824a072b1a46feae1e0"
+  },
+  {
+    "source": "tests/test_catalog.py",
+    "destination": "tests/test_catalog.py",
+    "source_sha256": "cd48548a833f8cc83862a4a4303d9e83f0eab4ef9a845c964c2da464d0a804ad",
+    "destination_sha256": "7ece736c4cfaf73bb34e647d042790c0db12085cefe822bb4845abc8a15c36ac"
+  },
+  {
+    "source": "chatwoot/outbound.py",
+    "destination": "oms/integrations/chatwoot/reply_policy.py",
+    "source_sha256": "e403828c7971ff974e5cd0e64a4ec22dc23c08befcf92ddb722084f43f7acf25",
+    "scope": "Only CHAT_SOURCES and UNSUPPORTED constants; no outbound adapters copied.",
+    "destination_sha256": "780503e3fd395a2c864cb414f7e6027b193e048fe9b2f1c97a02920a32ec5bdc"
+  }
+]

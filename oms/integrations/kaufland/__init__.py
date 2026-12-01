@@ -1,0 +1,1 @@
+"""Kaufland Seller API integration."""

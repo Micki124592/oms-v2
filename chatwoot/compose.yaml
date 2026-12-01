@@ -1,0 +1,82 @@
+name: oms-chatwoot
+x-app: &app
+  image: chatwoot/chatwoot@sha256:0ea1fdeecf99470d76c51ca6d60f54d0e0b044c149ea069290741b35113a720d
+  env_file: ${OMS_CHATWOOT_ENV:-.env}
+  volumes:
+    - storage_data:/app/storage
+    - ./extensions/oms_saved_views.rb:/app/config/initializers/oms_saved_views.rb:ro
+    - ./extensions/oms_outbound.rb:/app/config/initializers/oms_outbound.rb:ro
+  environment:
+    NODE_ENV: production
+    RAILS_ENV: production
+    INSTALLATION_ENV: docker
+  restart: unless-stopped
+services:
+  rails:
+    <<: *app
+    volumes:
+      - storage_data:/app/storage
+      - ./extensions/oms_saved_views.rb:/app/config/initializers/oms_saved_views.rb:ro
+      - ./extensions/oms_outbound.rb:/app/config/initializers/oms_outbound.rb:ro
+      - ./ui/dashboard-BqW1bkNo.js:/app/public/vite/assets/dashboard-oms-marketplaces-v4.js:ro
+      - ./ui/manifest.json:/app/public/vite/.vite/manifest.json:ro
+      - ./extensions/marketplace_import.rb:/app/oms/marketplace_import.rb:ro
+      - ./extensions/outbound_bridge.rb:/app/oms/outbound_bridge.rb:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:3001:3000'
+    networks:
+      default:
+      ewidencja_private:
+        ipv4_address: 172.30.244.13
+        aliases:
+          - chatwoot
+    entrypoint: docker/entrypoints/rails.sh
+    command: ['bundle', 'exec', 'rails', 's', '-p', '3000', '-b', '0.0.0.0']
+  sidekiq:
+    <<: *app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ['bundle', 'exec', 'sidekiq', '-C', 'config/sidekiq.yml']
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: chatwoot
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d chatwoot']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    env_file: ${OMS_CHATWOOT_ENV:-.env}
+    command: ['sh', '-c', 'exec redis-server --appendonly yes --requirepass "$${REDIS_PASSWORD}"']
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'REDISCLI_AUTH="$${REDIS_PASSWORD}" redis-cli ping | grep -q PONG']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  storage_data:
+  postgres_data:
+  redis_data:
+networks:
+  ewidencja_private:
+    external: true
+    name: ewidencja_private
+

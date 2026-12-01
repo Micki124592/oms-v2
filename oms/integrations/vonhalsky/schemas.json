@@ -1,0 +1,5913 @@
+{
+  "components/schemas/OrganizationParent": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "name": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      }
+    }
+  },
+  "components/schemas/Organization": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "parent": {
+        "$ref": "#/components/schemas/OrganizationParent"
+      },
+      "name": {
+        "type": "string"
+      },
+      "type": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "logoUrl": {
+        "type": "string"
+      },
+      "operationalRegion": {
+        "type": "string"
+      }
+    }
+  },
+  "components/schemas/ErrorDetail": {
+    "type": "object",
+    "description": "Model representing details of an error, including the field and the issue.",
+    "properties": {
+      "field": {
+        "type": "string",
+        "example": "#/username",
+        "description": "The field that the error pertains to."
+      },
+      "detail": {
+        "type": "string",
+        "example": "Missing required field",
+        "description": "A description of the issue with the field."
+      }
+    }
+  },
+  "components/schemas/ErrorResponse": {
+    "type": "object",
+    "description": "Model representing an error response containing a code, message and/or more details.",
+    "required": [
+      "errorCode"
+    ],
+    "properties": {
+      "errorCode": {
+        "type": "string",
+        "example": "RESOURCE_NOT_FOUND",
+        "description": "The error code."
+      },
+      "errorMessage": {
+        "type": "string",
+        "example": "The requested resource was not found.",
+        "description": "A message describing the error."
+      },
+      "details": {
+        "type": "array",
+        "description": "Details about the error.",
+        "items": {
+          "$ref": "#/components/schemas/ErrorDetail"
+        }
+      }
+    }
+  },
+  "components/schemas/UuidIdentifier": {
+    "type": "string",
+    "format": "uuid",
+    "description": "UUID identifier of resource.",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "components/schemas/CategoryLeaf": {
+    "type": "boolean",
+    "description": "Describes whether this element is leaf (last element in category tree, which doesn't contain any children)."
+  },
+  "components/schemas/CategoryName": {
+    "type": "string",
+    "description": "Category name translated for requested locale (Accept-Language).",
+    "example": "Health",
+    "maxLength": 100
+  },
+  "components/schemas/CategoryDoesNotRequireGpsrInfo": {
+    "type": "boolean",
+    "description": "Describes whether the GPSR is required for a category."
+  },
+  "components/schemas/CategoryDescription": {
+    "type": "string",
+    "maxLength": 1024,
+    "description": "An Category Description translated for requested locale (Accept-Language).",
+    "example": "Health products and all products related to healthy life."
+  },
+  "components/schemas/Category": {
+    "type": "object",
+    "description": "Simple representation of Category into which Offer must be assigned to.\nProjects as simple item in Category Tree which contains only minimal data like\nname of category, its eventual children and is it leaf or not.\n\nFor more detailed objects see usages of `CategoryDetailed` schema.",
+    "required": [
+      "id",
+      "leaf",
+      "name",
+      "doesNotRequireGpsrInfo"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "leaf": {
+        "$ref": "#/components/schemas/CategoryLeaf"
+      },
+      "name": {
+        "$ref": "#/components/schemas/CategoryName"
+      },
+      "doesNotRequireGpsrInfo": {
+        "$ref": "#/components/schemas/CategoryDoesNotRequireGpsrInfo"
+      },
+      "description": {
+        "$ref": "#/components/schemas/CategoryDescription"
+      },
+      "children": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Category"
+        }
+      }
+    }
+  },
+  "components/schemas/MapEntry": {
+    "type": "object",
+    "description": "Map entry with string-key and string-value.",
+    "additionalProperties": {
+      "type": "string"
+    }
+  },
+  "components/schemas/CategoryRelationType": {
+    "type": "string",
+    "description": "Category type relation - one category with other category.\n* `MAIN_PARENT`           Should occur only once in relations collection.\n\nPossible future values:\n* `ALT_PARENT`            Parent Cross-category, may be used multiple times.\n* `SIMILAR`               Similar category.\n* `SIBLING`\n* `SUGGESTED`             Suggested category to be used, in case first chose\n                          is deprecated or generally not recommended to be used.\n* `CHILD`",
+    "enum": [
+      "MAIN_PARENT"
+    ]
+  },
+  "components/schemas/CategoryRelationTuple": {
+    "type": "object",
+    "description": "Describes relation between this Category and other Category.",
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "relation": {
+        "$ref": "#/components/schemas/CategoryRelationType"
+      }
+    }
+  },
+  "components/schemas/CategoryDetailed": {
+    "type": "object",
+    "description": "Detailed representation of Category into which Offer must be assigned to.\nComparing to simple object (`Category` schema) it contains additionally relations\ndetails and meta-information about Category.\n\nFor less detailed objects see usages of `Category` schema.",
+    "required": [
+      "id",
+      "leaf",
+      "name",
+      "description",
+      "doesNotRequireGpsrInfo"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "leaf": {
+        "$ref": "#/components/schemas/CategoryLeaf"
+      },
+      "name": {
+        "$ref": "#/components/schemas/CategoryName"
+      },
+      "doesNotRequireGpsrInfo": {
+        "$ref": "#/components/schemas/CategoryDoesNotRequireGpsrInfo"
+      },
+      "description": {
+        "$ref": "#/components/schemas/CategoryDescription"
+      },
+      "metadata": {
+        "$ref": "#/components/schemas/MapEntry"
+      },
+      "relations": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/CategoryRelationTuple"
+        }
+      },
+      "children": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/CategoryDetailed"
+        }
+      }
+    }
+  },
+  "components/schemas/AttributeType": {
+    "type": "string",
+    "description": "What kind of Attribute this is and what kind of value type is expected to be\n  sent by consumer to fill specific Attribute:\n  * `TEXT_VALUE`      Open, one like text value that might be provided by consumer.\n  * `LONG_TEXT_VALUE` Long text value, multiline to be provided by seller eg. Guarantee policy of product.\n  * `DICTIONARY`      Value which should/must be provided from delivered `allowedValues` set.\n                      Policy of choices (none, one, multiple) can be adjusted with `expectedValue`.\n  * `NUMERIC`         Numeric value, eg. weight of product in [kg]s: 10. No floating.\n  * `NUMERIC_FLOAT`   Floating numeric value, eg. weight of product in [kg]s: 10,23.\n  * `DATE`            Date value without time, eg. date when book was published.\n  * `URL`             URL to some resource, eg. url to product manual.",
+    "enum": [
+      "TEXT_VALUE",
+      "LONG_TEXT_VALUE",
+      "DICTIONARY",
+      "NUMERIC",
+      "NUMERIC_FLOAT",
+      "DATE",
+      "URL"
+    ]
+  },
+  "components/schemas/Lang": {
+    "type": "string",
+    "description": "Language code of mix ISO 639 and ISO 3166. It's also possible in some circumstances\nthat Country is marked as wildcard if its value doesn't matter, eg.: `en_*` or just `en`.\n\nIt's also possible to pass `null`, if sent data are general/universal: language and country\ndoesn't matter (e.g. Producer name, which is might be same for all languages).",
+    "example": "pl_PL",
+    "minLength": 2,
+    "maxLength": 5,
+    "pattern": "^[a-z]{2}(_(\\*|[A-Z]{2}))?$"
+  },
+  "components/schemas/AttributeExpectedValueType": {
+    "type": "string",
+    "description": "Value which is expected to be sent by consumer to fill specific Attribute:\n* `NULL_OR_ONE`       Null (no value) or one value is expected.\n                      Treat as `required: false, nullable: true` / optional.\n* `ONE`               One value is expected.\n                      Treat as `required: true, nullable: false` / required.\n* `AT_LEAST_ONE`      At least one value is expected.\n                      Treat as `required: true, nullable: false`.\n* `ANY` (default)     Null, one or multiple values are expected here. Full freedom.\n                      This is similar to `NULL_OR_ONE`, but accepts also multiple values.",
+    "enum": [
+      "NULL_OR_ONE",
+      "ONE",
+      "AT_LEAST_ONE",
+      "ANY"
+    ]
+  },
+  "components/schemas/AttributeName": {
+    "type": "string",
+    "description": "Attribute name translated for requested locale (Accept-Language).",
+    "example": "Size",
+    "maxLength": 100
+  },
+  "components/schemas/AttributeDescription": {
+    "type": "string",
+    "description": "An Attribute Definition Description translated for requested locale (Accept-Language).",
+    "example": "Please provide one of defined options from dictionary if attribute's type is 'DICTIONARY'.",
+    "maxLength": 512
+  },
+  "components/schemas/AttributeDictionaryName": {
+    "type": "string",
+    "description": "Attribute Dictionary name translated for requested locale (Accept-Language).",
+    "example": "Possible sizes for T-Shirts",
+    "maxLength": 100
+  },
+  "components/schemas/AttributeDictionaryOption": {
+    "type": "object",
+    "description": "One option in Dictionary, which is applicable for specified lang or any (`null`, `*`).",
+    "required": [
+      "id",
+      "value",
+      "active"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "lang": {
+        "$ref": "#/components/schemas/Lang"
+      },
+      "value": {
+        "type": "string",
+        "maxLength": 100
+      },
+      "active": {
+        "type": "boolean"
+      }
+    }
+  },
+  "components/schemas/AttributeDictionary": {
+    "type": "object",
+    "description": "Dictionary which is related for specific Attribute.",
+    "required": [
+      "id",
+      "name",
+      "options"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "name": {
+        "$ref": "#/components/schemas/AttributeDictionaryName"
+      },
+      "options": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "$ref": "#/components/schemas/AttributeDictionaryOption"
+        }
+      }
+    }
+  },
+  "components/schemas/AttributeUnitOfMeasureDetails": {
+    "type": "object",
+    "description": "Details of the unit of measure in which a measurable Attribute's value (eg. weight, volume)\nshould be expressed. Present only on `AttributeDefinition`s which represent such a value.",
+    "required": [
+      "code",
+      "symbol",
+      "group",
+      "translation"
+    ],
+    "properties": {
+      "code": {
+        "type": "string",
+        "description": "Unique code of the unit of measure.",
+        "example": "GRAM",
+        "maxLength": 100
+      },
+      "symbol": {
+        "type": "string",
+        "description": "Symbol of the unit of measure.",
+        "example": "g",
+        "maxLength": 20
+      },
+      "group": {
+        "type": "string",
+        "description": "Group (physical quantity) which the unit of measure belongs to, eg. mass, volume, length.",
+        "example": "MASS",
+        "maxLength": 100
+      },
+      "translation": {
+        "type": "string",
+        "description": "Unit of measure name translated for requested locale (Accept-Language).",
+        "example": "Gram",
+        "maxLength": 100
+      }
+    }
+  },
+  "components/schemas/AttributeDefinition": {
+    "type": "object",
+    "description": "Attribute definition which describes attribute which may/must be defined for specific product\nplaced in that Category.\nMostly `type` field describes type of value which is expected.\nIf Attribute is dictionary-based then `dictionary` must be followed with allowed values.\n`expectedValue` field describes how many values are expected to be sent by consumer.\nIf Attribute represents a measurable value (eg. weight, volume) then `unitOfMeasureDetails`\nis present and describes the unit in which the value should be expressed.\"",
+    "required": [
+      "id",
+      "type",
+      "expectedValue",
+      "name"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "type": {
+        "$ref": "#/components/schemas/AttributeType"
+      },
+      "lang": {
+        "$ref": "#/components/schemas/Lang"
+      },
+      "expectedValue": {
+        "$ref": "#/components/schemas/AttributeExpectedValueType"
+      },
+      "name": {
+        "$ref": "#/components/schemas/AttributeName"
+      },
+      "description": {
+        "$ref": "#/components/schemas/AttributeDescription"
+      },
+      "dictionary": {
+        "$ref": "#/components/schemas/AttributeDictionary"
+      },
+      "unitOfMeasureDetails": {
+        "$ref": "#/components/schemas/AttributeUnitOfMeasureDetails"
+      }
+    }
+  },
+  "components/schemas/OfferStatus": {
+    "type": "string",
+    "enum": [
+      "PENDING",
+      "REJECTED",
+      "PUBLISHED",
+      "CLOSED",
+      "SOLDOUT"
+    ]
+  },
+  "components/schemas/OfferSort": {
+    "type": "string",
+    "enum": [
+      "status",
+      "-status",
+      "updatedAt",
+      "-updatedAt",
+      "createdAt",
+      "-createdAt"
+    ],
+    "example": "-updatedAt"
+  },
+  "components/schemas/Page": {
+    "type": "object",
+    "description": "Page representation for pagination purpose.",
+    "additionalProperties": false,
+    "required": [
+      "limit",
+      "offset",
+      "total"
+    ],
+    "properties": {
+      "limit": {
+        "description": "Maximum number of elements per page.",
+        "type": "integer",
+        "format": "int32",
+        "minimum": 1,
+        "maximum": 30,
+        "default": 10,
+        "example": 10
+      },
+      "offset": {
+        "description": "Offset of the first element.",
+        "type": "integer",
+        "format": "int32",
+        "minimum": 0,
+        "default": 0,
+        "example": 0
+      },
+      "total": {
+        "description": "Total number of elements.",
+        "type": "integer",
+        "format": "int32",
+        "minimum": 0,
+        "default": 0,
+        "example": 100
+      }
+    }
+  },
+  "components/schemas/ValidationError": {
+    "type": "object",
+    "description": "A validation error object.",
+    "required": [
+      "validationCode"
+    ],
+    "properties": {
+      "validationCode": {
+        "type": "string",
+        "example": "ERROR_CODE",
+        "description": "A validation code."
+      },
+      "validationMessage": {
+        "type": "string",
+        "example": "The image attached to offer is inappropriate",
+        "description": "A validation message."
+      }
+    }
+  },
+  "components/schemas/ValidationErrorList": {
+    "type": "array",
+    "description": "A list of validation errors.",
+    "items": {
+      "$ref": "#/components/schemas/ValidationError"
+    }
+  },
+  "components/schemas/RejectionReason": {
+    "type": "object",
+    "description": "A rejection reason message.",
+    "required": [
+      "reasonMessage"
+    ],
+    "properties": {
+      "reasonMessage": {
+        "type": "string",
+        "example": "Product is prohibited by policy.",
+        "description": "A rejection reason message."
+      }
+    }
+  },
+  "components/schemas/RejectionReasonList": {
+    "type": "array",
+    "description": "A list of rejection reason messages.",
+    "items": {
+      "$ref": "#/components/schemas/RejectionReason"
+    }
+  },
+  "components/schemas/OfferMetadata": {
+    "type": "object",
+    "description": "Offer metadata.",
+    "properties": {
+      "validationErrors": {
+        "$ref": "#/components/schemas/ValidationErrorList"
+      },
+      "rejectionReasons": {
+        "$ref": "#/components/schemas/RejectionReasonList"
+      }
+    }
+  },
+  "components/schemas/StringIdentifier": {
+    "type": "string",
+    "description": "String identifier of resource.",
+    "maxLength": 255,
+    "example": "AB12345"
+  },
+  "components/schemas/ProductName": {
+    "type": "string",
+    "maxLength": 150,
+    "description": "Short name of the product.",
+    "example": "T-Shirt basic"
+  },
+  "components/schemas/ProductDescription": {
+    "type": "string",
+    "maxLength": 100000,
+    "description": "Product description.",
+    "example": "Basic T-Shirt, 100% cotton, V-neck"
+  },
+  "components/schemas/ProductBrand": {
+    "type": "string",
+    "description": "Product brand.",
+    "maxLength": 100,
+    "example": "MyBrand"
+  },
+  "components/schemas/AttributeValueItem": {
+    "type": "string",
+    "maxLength": 1024,
+    "example": "Broken"
+  },
+  "components/schemas/AttributeValue": {
+    "type": "object",
+    "description": "Values for attribute.",
+    "required": [
+      "id",
+      "values"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "lang": {
+        "$ref": "#/components/schemas/Lang"
+      },
+      "values": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/AttributeValueItem"
+        }
+      }
+    }
+  },
+  "components/schemas/Model": {
+    "type": "string",
+    "maxLength": 100,
+    "example": "Basic V-neck"
+  },
+  "components/schemas/SuperModel": {
+    "type": "string",
+    "maxLength": 100,
+    "example": "T-Shirt"
+  },
+  "components/schemas/Sku": {
+    "type": "string",
+    "description": "Stock Keeping Unit.",
+    "maxLength": 100,
+    "example": "TSH-000-L"
+  },
+  "components/schemas/ManufacturerProductNumber": {
+    "type": "string",
+    "description": "Manufacturer Product Number.",
+    "maxLength": 255
+  },
+  "components/schemas/Ean": {
+    "type": "string",
+    "description": "European Article Number / International Article Number. It can be assigned if not previously set.\nOnce assigned, its value is fixed and cannot be changed.",
+    "maxLength": 14,
+    "example": "5904959447006"
+  },
+  "components/schemas/Dimension": {
+    "type": "object",
+    "description": "Object representing Dimension (whl) with item/package weight.",
+    "properties": {
+      "width": {
+        "type": "integer",
+        "format": "int32",
+        "description": "Width of single item packaging in mm.",
+        "minimum": 1,
+        "maximum": 10000,
+        "example": 200
+      },
+      "height": {
+        "type": "integer",
+        "format": "int32",
+        "description": "Height of single item packaging in mm.",
+        "minimum": 1,
+        "maximum": 10000,
+        "example": 100
+      },
+      "length": {
+        "type": "integer",
+        "format": "int32",
+        "description": "Length of single item packaging in mm.",
+        "minimum": 1,
+        "maximum": 10000,
+        "example": 300
+      },
+      "weight": {
+        "type": "integer",
+        "format": "int32",
+        "description": "Weight of single item packaging in g.",
+        "minimum": 1,
+        "maximum": 1000000,
+        "example": 340
+      }
+    }
+  },
+  "components/schemas/ProductInfo": {
+    "type": "object",
+    "description": "Product related information.",
+    "required": [
+      "name",
+      "description",
+      "brand",
+      "categoryId"
+    ],
+    "properties": {
+      "name": {
+        "$ref": "#/components/schemas/ProductName"
+      },
+      "description": {
+        "$ref": "#/components/schemas/ProductDescription"
+      },
+      "brand": {
+        "$ref": "#/components/schemas/ProductBrand"
+      },
+      "categoryId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "attributes": {
+        "type": "array",
+        "description": "Defined Values of Attributes related to Category.",
+        "items": {
+          "$ref": "#/components/schemas/AttributeValue"
+        },
+        "maxItems": 120
+      },
+      "model": {
+        "$ref": "#/components/schemas/Model"
+      },
+      "superModel": {
+        "$ref": "#/components/schemas/SuperModel"
+      },
+      "sku": {
+        "$ref": "#/components/schemas/Sku"
+      },
+      "manufacturerProductNumber": {
+        "$ref": "#/components/schemas/ManufacturerProductNumber"
+      },
+      "ean": {
+        "$ref": "#/components/schemas/Ean"
+      },
+      "dimension": {
+        "$ref": "#/components/schemas/Dimension"
+      }
+    }
+  },
+  "components/schemas/QuantityForStock": {
+    "type": "integer",
+    "format": "int32",
+    "example": 1000,
+    "minimum": 0,
+    "maximum": 999999
+  },
+  "components/schemas/StockUnit": {
+    "type": "string",
+    "description": "The unit in which the stock level is expressed.",
+    "enum": [
+      "UNIT",
+      "PAIR",
+      "SET",
+      "OTHER"
+    ]
+  },
+  "components/schemas/Stock": {
+    "type": "object",
+    "description": "Information about number of item in stock.",
+    "required": [
+      "quantity",
+      "unit"
+    ],
+    "properties": {
+      "quantity": {
+        "$ref": "#/components/schemas/QuantityForStock"
+      },
+      "unit": {
+        "$ref": "#/components/schemas/StockUnit"
+      }
+    }
+  },
+  "components/schemas/Currency": {
+    "type": "string",
+    "description": "ISO 4217 compliant currency code.",
+    "example": "PLN",
+    "minLength": 3,
+    "maxLength": 3,
+    "pattern": "^[A-Z]{3}$"
+  },
+  "components/schemas/Money": {
+    "type": "object",
+    "description": "Money - representation of amount and currency.",
+    "required": [
+      "amount",
+      "currency"
+    ],
+    "properties": {
+      "amount": {
+        "type": "number",
+        "description": "Amount of money. If more decimal digits are provided than allowed, the value is rounded mathematically to two decimal places.",
+        "minimum": 0.01,
+        "maximum": 999999.99,
+        "multipleOf": 0.01,
+        "example": 1.25
+      },
+      "currency": {
+        "$ref": "#/components/schemas/Currency"
+      }
+    }
+  },
+  "components/schemas/Quantity": {
+    "type": "integer",
+    "format": "int32",
+    "example": 2,
+    "minimum": 1,
+    "maximum": 1000
+  },
+  "components/schemas/DepositType": {
+    "type": "object",
+    "description": "Type of deposit for a reusable container.",
+    "required": [
+      "id",
+      "price"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "price": {
+        "$ref": "#/components/schemas/Money"
+      }
+    }
+  },
+  "components/schemas/DepositPosition": {
+    "type": "object",
+    "description": "Deposit for a containers of the product.",
+    "required": [
+      "quantity",
+      "depositType"
+    ],
+    "properties": {
+      "quantity": {
+        "$ref": "#/components/schemas/Quantity"
+      },
+      "depositType": {
+        "$ref": "#/components/schemas/DepositType"
+      }
+    }
+  },
+  "components/schemas/DepositPositions": {
+    "type": "array",
+    "description": "Product related deposits.",
+    "items": {
+      "$ref": "#/components/schemas/DepositPosition"
+    }
+  },
+  "components/schemas/OfferPriceTag": {
+    "type": "object",
+    "description": "GET price of the item. Write counterpart is PriceTag.",
+    "required": [
+      "grossPrice",
+      "taxRateInfo"
+    ],
+    "properties": {
+      "grossPrice": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ],
+        "description": "Regular gross price of the item, excluding any active promotion."
+      },
+      "promotionPrice": {
+        "readOnly": true,
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ],
+        "description": "Discounted gross price while the offer's promotion is active. Absent when there is no promotion."
+      },
+      "finalPrice": {
+        "readOnly": true,
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ],
+        "description": "Final gross price displayed to buyers, after applying any active promotion or Attractive Price Program discount."
+      },
+      "deposits": {
+        "$ref": "#/components/schemas/DepositPositions"
+      },
+      "taxRateInfo": {
+        "type": "string",
+        "description": "Tax rate information.",
+        "maxLength": 100,
+        "example": "23%"
+      }
+    }
+  },
+  "components/schemas/GenericDateTime": {
+    "type": "string",
+    "format": "date-time",
+    "description": "Date Time value.",
+    "example": "2025-02-15T13:45:30Z"
+  },
+  "components/schemas/PromotionStatus": {
+    "type": "string",
+    "enum": [
+      "PENDING",
+      "ACTIVE"
+    ]
+  },
+  "components/schemas/PromotionMode": {
+    "type": "string",
+    "description": "How to interpret the promotion's `value` field:\n* `PERCENTAGE` - `value` is a percentage discount off the gross price (e.g. `15` means 15% off).\n* `FIXED_PRICE` - `value` is the resulting promotional price.\n* `AMOUNT` - `value` is a flat amount subtracted from the gross price.",
+    "enum": [
+      "PERCENTAGE",
+      "FIXED_PRICE",
+      "AMOUNT"
+    ],
+    "example": "PERCENTAGE"
+  },
+  "components/schemas/Promotion": {
+    "type": "object",
+    "description": "Upcoming or currently active promotion for the offer. Absent once the promotion has ended or been cancelled.",
+    "required": [
+      "start",
+      "end",
+      "status",
+      "mode",
+      "value",
+      "isVisible"
+    ],
+    "properties": {
+      "start": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        ],
+        "description": "DateTime when the promotion starts."
+      },
+      "end": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        ],
+        "description": "DateTime when the promotion ends."
+      },
+      "status": {
+        "$ref": "#/components/schemas/PromotionStatus"
+      },
+      "mode": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PromotionMode"
+          }
+        ],
+        "description": "Defines how value is interpreted: a percentage discount, a fixed final price, or a discount amount."
+      },
+      "value": {
+        "type": "number",
+        "description": "Promotion value, interpreted according to mode: a percentage discount, a fixed final price, or a discount amount."
+      },
+      "isVisible": {
+        "type": "boolean",
+        "description": "Whether the promotion is displayed to buyers as a discount (e.g. crossed-out regular price). When false, promotionPrice is still charged but shown as a regular price, typically to comply with Omnibus Directive pricing rules."
+      }
+    }
+  },
+  "components/schemas/Manual": {
+    "type": "object",
+    "required": [
+      "title",
+      "url"
+    ],
+    "properties": {
+      "title": {
+        "type": "string",
+        "example": "EXAMPLE PRODUCT AXZ-1234 User's Manual (English Version)",
+        "minLength": 5,
+        "maxLength": 500
+      },
+      "url": {
+        "type": "string",
+        "example": "https://inpost.pl/assets/axz-1234-example-manual.pdf",
+        "minLength": 9,
+        "maxLength": 2048
+      }
+    }
+  },
+  "components/schemas/PhoneNumber": {
+    "type": "string",
+    "description": "Phone number with country prefix starting with `+` sign.",
+    "example": "+48345678901",
+    "pattern": "^\\+\\d{3,15}$",
+    "maxLength": 16
+  },
+  "components/schemas/CountryCode": {
+    "type": "string",
+    "description": "Country code in ISO 3166-1 alpha-2 format.",
+    "pattern": "^[A-Z]{2}$",
+    "example": "EN"
+  },
+  "components/schemas/Street": {
+    "type": "string",
+    "description": "Street name",
+    "minLength": 2,
+    "maxLength": 255
+  },
+  "components/schemas/City": {
+    "type": "string",
+    "description": "City name.",
+    "minLength": 2,
+    "maxLength": 255
+  },
+  "components/schemas/PostCode": {
+    "type": "string",
+    "description": "Postal code.",
+    "maxLength": 10,
+    "minLength": 3
+  },
+  "components/schemas/AddressState": {
+    "type": "string",
+    "description": "Address state, section or region of area.",
+    "maxLength": 100
+  },
+  "components/schemas/Building": {
+    "type": "string",
+    "description": "Building number.",
+    "maxLength": 10
+  },
+  "components/schemas/Flat": {
+    "type": "string",
+    "description": "Flat number.",
+    "maxLength": 10
+  },
+  "components/schemas/Address": {
+    "type": "object",
+    "description": "Address data",
+    "required": [
+      "street",
+      "city",
+      "postCode",
+      "countryCode",
+      "building"
+    ],
+    "properties": {
+      "street": {
+        "$ref": "#/components/schemas/Street"
+      },
+      "city": {
+        "$ref": "#/components/schemas/City"
+      },
+      "postCode": {
+        "$ref": "#/components/schemas/PostCode"
+      },
+      "state": {
+        "$ref": "#/components/schemas/AddressState"
+      },
+      "countryCode": {
+        "$ref": "#/components/schemas/CountryCode"
+      },
+      "building": {
+        "$ref": "#/components/schemas/Building"
+      },
+      "flat": {
+        "$ref": "#/components/schemas/Flat"
+      }
+    }
+  },
+  "components/schemas/UnstructuredAddress": {
+    "type": "string",
+    "description": "Address, pre formated, defined as single string.",
+    "maxLength": 300,
+    "example": "InPost\nInPost Sp. z o.o.\nul. Wielicka 28\n30-552 Kraków\nPolska\nPL\ninpost.pl\n"
+  },
+  "components/schemas/ResponsiblePerson": {
+    "type": "object",
+    "description": "A person or legal entity responsible for a product in the EU under GPSR.",
+    "properties": {
+      "name": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Official name of the responsible person or company.",
+        "example": "ABC Compliance Services Sp. z o.o."
+      },
+      "email": {
+        "type": "string",
+        "format": "email",
+        "maxLength": 500,
+        "description": "Contact email address.",
+        "example": "responsible@abccompliance.eu"
+      },
+      "phone": {
+        "$ref": "#/components/schemas/PhoneNumber"
+      },
+      "countryCode": {
+        "$ref": "#/components/schemas/CountryCode"
+      },
+      "address": {
+        "$ref": "#/components/schemas/Address"
+      },
+      "unstructuredAddress": {
+        "$ref": "#/components/schemas/UnstructuredAddress"
+      }
+    }
+  },
+  "components/schemas/Manufacturer": {
+    "type": "object",
+    "required": [
+      "name",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "maxLength": 500,
+        "example": "Acme Co."
+      },
+      "email": {
+        "type": "string",
+        "maxLength": 500,
+        "example": "production@acme.com"
+      },
+      "phone": {
+        "$ref": "#/components/schemas/PhoneNumber"
+      },
+      "countryCode": {
+        "$ref": "#/components/schemas/CountryCode"
+      },
+      "address": {
+        "$ref": "#/components/schemas/Address"
+      },
+      "unstructuredAddress": {
+        "$ref": "#/components/schemas/UnstructuredAddress"
+      },
+      "responsiblePerson": {
+        "deprecated": true,
+        "type": "string",
+        "maxLength": 500,
+        "description": "Responsible person.\nDeprecated - use responsiblePersonDetails instead."
+      },
+      "responsiblePersonDetails": {
+        "$ref": "#/components/schemas/ResponsiblePerson"
+      }
+    }
+  },
+  "components/schemas/GpsrInfo": {
+    "type": "object",
+    "description": "General Product Safety Regulation related information.",
+    "properties": {
+      "manuals": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Manual"
+        },
+        "maxItems": 20
+      },
+      "manufacturer": {
+        "$ref": "#/components/schemas/Manufacturer"
+      },
+      "doesNotRequireGpsrInfo": {
+        "type": "boolean",
+        "description": "Previously named `productIntroducedBefore13122024`."
+      },
+      "safetyInformation": {
+        "type": "string",
+        "maxLength": 100000,
+        "description": "Safety information."
+      },
+      "batchNumber": {
+        "type": "string",
+        "maxLength": 500,
+        "description": "Batch number."
+      },
+      "ceMarking": {
+        "type": "boolean",
+        "description": "Conformité Européenne marking."
+      }
+    }
+  },
+  "components/schemas/ShippingTime": {
+    "type": "object",
+    "description": "Shipping Time details of Offer.",
+    "properties": {
+      "daysToShip": {
+        "type": "integer",
+        "format": "int32",
+        "minimum": 0,
+        "maximum": 60,
+        "description": "Number of days needed by seller to ship package."
+      }
+    }
+  },
+  "components/schemas/AffiliationProductUrl": {
+    "type": "string",
+    "description": "Affiliation Product URL.",
+    "maxLength": 2048,
+    "example": "https://inpostvonhalsky.pl/produkt/"
+  },
+  "components/schemas/Image": {
+    "type": "object",
+    "description": "Matching file with product's image.",
+    "required": [
+      "fileName",
+      "fileUrl",
+      "priority"
+    ],
+    "properties": {
+      "fileName": {
+        "type": "string",
+        "example": "product_image.png",
+        "minLength": 5,
+        "maxLength": 500
+      },
+      "fileUrl": {
+        "type": "string",
+        "example": "https://inpost.pl/assets/product_image.png",
+        "minLength": 9,
+        "maxLength": 2048
+      },
+      "priority": {
+        "type": "integer",
+        "format": "int32",
+        "minimum": 1,
+        "description": "Determines display order of images in the offer - the lower the value, the higher the priority."
+      }
+    }
+  },
+  "components/schemas/Images": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/Image"
+    },
+    "maxItems": 20
+  },
+  "components/schemas/ReturnPolicy": {
+    "type": "object",
+    "description": "Information about Return Policy for specific Offer.",
+    "properties": {
+      "description": {
+        "type": "string"
+      }
+    }
+  },
+  "components/schemas/ComplaintPolicy": {
+    "type": "object",
+    "description": "Information about Complaint Policy for specific Offer.",
+    "properties": {
+      "description": {
+        "type": "string"
+      }
+    }
+  },
+  "components/schemas/PostSale": {
+    "type": "object",
+    "properties": {
+      "returnPolicy": {
+        "$ref": "#/components/schemas/ReturnPolicy"
+      },
+      "complaintPolicy": {
+        "$ref": "#/components/schemas/ComplaintPolicy"
+      }
+    }
+  },
+  "components/schemas/Features": {
+    "type": "object",
+    "required": [
+      "refundable"
+    ],
+    "properties": {
+      "refundable": {
+        "type": "boolean",
+        "description": "Indicates whether the offer can be refunded. Default is true."
+      }
+    }
+  },
+  "components/schemas/DeclaredParticipationMode": {
+    "type": "string",
+    "description": "Declared participation state of the Offer: `IN` = the Offer participates in the price program, `OUT` = the Offer is excluded.",
+    "enum": [
+      "IN",
+      "OUT"
+    ],
+    "example": "IN"
+  },
+  "components/schemas/PriceProgram": {
+    "type": "object",
+    "description": "Declaration of the offer's participation in the price program.",
+    "properties": {
+      "mode": {
+        "$ref": "#/components/schemas/DeclaredParticipationMode"
+      }
+    }
+  },
+  "components/schemas/Offer": {
+    "type": "object",
+    "description": "Offer.",
+    "required": [
+      "id",
+      "status",
+      "product",
+      "stock",
+      "price"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "status": {
+        "$ref": "#/components/schemas/OfferStatus"
+      },
+      "externalId": {
+        "$ref": "#/components/schemas/StringIdentifier"
+      },
+      "product": {
+        "$ref": "#/components/schemas/ProductInfo"
+      },
+      "stock": {
+        "$ref": "#/components/schemas/Stock"
+      },
+      "price": {
+        "$ref": "#/components/schemas/OfferPriceTag"
+      },
+      "promotion": {
+        "readOnly": true,
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Promotion"
+          }
+        ],
+        "description": "Upcoming or currently active promotion for the offer. Absent once the promotion has ended or been cancelled."
+      },
+      "gpsr": {
+        "$ref": "#/components/schemas/GpsrInfo"
+      },
+      "shippingTime": {
+        "$ref": "#/components/schemas/ShippingTime"
+      },
+      "affiliationProductUrl": {
+        "$ref": "#/components/schemas/AffiliationProductUrl"
+      },
+      "images": {
+        "$ref": "#/components/schemas/Images"
+      },
+      "postSale": {
+        "$ref": "#/components/schemas/PostSale"
+      },
+      "features": {
+        "$ref": "#/components/schemas/Features"
+      },
+      "priceProgram": {
+        "$ref": "#/components/schemas/PriceProgram"
+      },
+      "createdAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "updatedAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      }
+    }
+  },
+  "components/schemas/OfferDetails": {
+    "type": "object",
+    "description": "Offer details.",
+    "required": [
+      "metadata",
+      "offer"
+    ],
+    "properties": {
+      "metadata": {
+        "$ref": "#/components/schemas/OfferMetadata"
+      },
+      "offer": {
+        "$ref": "#/components/schemas/Offer"
+      }
+    }
+  },
+  "components/schemas/Offers": {
+    "type": "object",
+    "description": "Paged list of current Offers.",
+    "properties": {
+      "page": {
+        "$ref": "#/components/schemas/Page"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/OfferDetails"
+        }
+      }
+    }
+  },
+  "components/schemas/ProductInfoProposal": {
+    "type": "object",
+    "description": "Product details Proposal which (if possible) can be matched to existing Product in our Product Catalog. When creating\nan Offer, either `ean` or combination of `brand` and `manufacturerProductNumber` should be provided.",
+    "required": [
+      "name",
+      "description",
+      "brand",
+      "categoryId"
+    ],
+    "properties": {
+      "name": {
+        "$ref": "#/components/schemas/ProductName"
+      },
+      "description": {
+        "$ref": "#/components/schemas/ProductDescription"
+      },
+      "brand": {
+        "$ref": "#/components/schemas/ProductBrand"
+      },
+      "categoryId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "attributes": {
+        "type": "array",
+        "description": "Proposal to Values of Attributes related to Category.",
+        "items": {
+          "$ref": "#/components/schemas/AttributeValue"
+        },
+        "maxItems": 120
+      },
+      "model": {
+        "$ref": "#/components/schemas/Model"
+      },
+      "superModel": {
+        "$ref": "#/components/schemas/SuperModel"
+      },
+      "sku": {
+        "$ref": "#/components/schemas/Sku"
+      },
+      "manufacturerProductNumber": {
+        "$ref": "#/components/schemas/ManufacturerProductNumber"
+      },
+      "ean": {
+        "$ref": "#/components/schemas/Ean"
+      },
+      "dimension": {
+        "$ref": "#/components/schemas/Dimension"
+      }
+    }
+  },
+  "components/schemas/PriceTag": {
+    "type": "object",
+    "description": "Price of the item.",
+    "required": [
+      "grossPrice",
+      "taxRateInfo"
+    ],
+    "properties": {
+      "grossPrice": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ],
+        "description": "Regular gross price of the item, excluding any active promotion."
+      },
+      "deposits": {
+        "$ref": "#/components/schemas/DepositPositions"
+      },
+      "taxRateInfo": {
+        "type": "string",
+        "description": "Tax rate information.",
+        "maxLength": 100,
+        "example": "23%"
+      }
+    }
+  },
+  "components/schemas/OfferProposal": {
+    "type": "object",
+    "description": "Offer proposal.",
+    "required": [
+      "product",
+      "stock",
+      "price"
+    ],
+    "properties": {
+      "externalId": {
+        "$ref": "#/components/schemas/StringIdentifier"
+      },
+      "product": {
+        "$ref": "#/components/schemas/ProductInfoProposal"
+      },
+      "stock": {
+        "$ref": "#/components/schemas/Stock"
+      },
+      "price": {
+        "$ref": "#/components/schemas/PriceTag"
+      },
+      "gpsr": {
+        "$ref": "#/components/schemas/GpsrInfo"
+      },
+      "shippingTime": {
+        "$ref": "#/components/schemas/ShippingTime"
+      },
+      "affiliationProductUrl": {
+        "$ref": "#/components/schemas/AffiliationProductUrl"
+      },
+      "images": {
+        "$ref": "#/components/schemas/Images"
+      },
+      "postSale": {
+        "$ref": "#/components/schemas/PostSale"
+      },
+      "features": {
+        "$ref": "#/components/schemas/Features"
+      }
+    }
+  },
+  "components/schemas/OfferCreated": {
+    "type": "object",
+    "description": "Offer created with id and status.",
+    "required": [
+      "commandId",
+      "offerId"
+    ],
+    "properties": {
+      "commandId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "offerId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "externalId": {
+        "$ref": "#/components/schemas/StringIdentifier"
+      }
+    }
+  },
+  "components/schemas/BatchOffersProposal": {
+    "type": "array",
+    "description": "Batch offers proposal.",
+    "maxItems": 500,
+    "items": {
+      "$ref": "#/components/schemas/OfferProposal"
+    }
+  },
+  "components/schemas/BatchOffersCreated": {
+    "type": "array",
+    "description": "Batch offers created.",
+    "items": {
+      "$ref": "#/components/schemas/OfferCreated"
+    }
+  },
+  "components/schemas/OfferPricePatchItem": {
+    "type": "object",
+    "description": "Single batch item for updating price for a specific offer.",
+    "required": [
+      "offerId",
+      "price"
+    ],
+    "properties": {
+      "offerId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "price": {
+        "$ref": "#/components/schemas/Money"
+      }
+    }
+  },
+  "components/schemas/CommandStatus": {
+    "type": "string",
+    "enum": [
+      "PENDING",
+      "SUCCESS",
+      "FAILURE"
+    ]
+  },
+  "components/schemas/OfferCommandDetails": {
+    "type": "object",
+    "description": "Offer updated with id and status.",
+    "required": [
+      "commandId",
+      "offerId",
+      "status"
+    ],
+    "properties": {
+      "commandId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "offerId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "status": {
+        "$ref": "#/components/schemas/CommandStatus"
+      }
+    }
+  },
+  "components/schemas/OfferStockPatchItem": {
+    "type": "object",
+    "description": "Single batch item for updating stock for a specific offer.",
+    "required": [
+      "offerId",
+      "stock"
+    ],
+    "properties": {
+      "offerId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "stock": {
+        "$ref": "#/components/schemas/Stock"
+      }
+    }
+  },
+  "components/schemas/UnmodifiableStringIdentifier": {
+    "type": "string",
+    "description": "String identifier of resource. It can be assigned if not previously set. Once assigned, its value is fixed and cannot be changed.",
+    "maxLength": 255,
+    "example": "AB12345"
+  },
+  "components/schemas/ProductInfoPatch": {
+    "type": "object",
+    "description": "Product details Proposal for patching purpose. All fields are optional - any field that is omitted keeps its\ncurrent value from the existing Offer.",
+    "properties": {
+      "name": {
+        "$ref": "#/components/schemas/ProductName"
+      },
+      "description": {
+        "$ref": "#/components/schemas/ProductDescription"
+      },
+      "brand": {
+        "$ref": "#/components/schemas/ProductBrand"
+      },
+      "categoryId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "attributes": {
+        "type": "array",
+        "description": "Proposal to Values of Attributes related to Category.",
+        "items": {
+          "$ref": "#/components/schemas/AttributeValue"
+        }
+      },
+      "model": {
+        "$ref": "#/components/schemas/Model"
+      },
+      "superModel": {
+        "$ref": "#/components/schemas/SuperModel"
+      },
+      "sku": {
+        "$ref": "#/components/schemas/Sku"
+      },
+      "manufacturerProductNumber": {
+        "$ref": "#/components/schemas/ManufacturerProductNumber"
+      },
+      "ean": {
+        "$ref": "#/components/schemas/Ean"
+      },
+      "dimension": {
+        "$ref": "#/components/schemas/Dimension"
+      }
+    }
+  },
+  "components/schemas/OfferPatch": {
+    "type": "object",
+    "description": "Offer proposal for patching purpose.",
+    "properties": {
+      "externalId": {
+        "$ref": "#/components/schemas/UnmodifiableStringIdentifier"
+      },
+      "product": {
+        "$ref": "#/components/schemas/ProductInfoPatch"
+      },
+      "stock": {
+        "$ref": "#/components/schemas/Stock"
+      },
+      "price": {
+        "$ref": "#/components/schemas/PriceTag"
+      },
+      "gpsr": {
+        "$ref": "#/components/schemas/GpsrInfo"
+      },
+      "shippingTime": {
+        "$ref": "#/components/schemas/ShippingTime"
+      },
+      "affiliationProductUrl": {
+        "$ref": "#/components/schemas/AffiliationProductUrl"
+      },
+      "images": {
+        "$ref": "#/components/schemas/Images"
+      },
+      "postSale": {
+        "$ref": "#/components/schemas/PostSale"
+      }
+    }
+  },
+  "components/schemas/CommandDetails": {
+    "type": "object",
+    "description": "Describes issued command.",
+    "required": [
+      "commandId",
+      "status"
+    ],
+    "properties": {
+      "commandId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "status": {
+        "$ref": "#/components/schemas/CommandStatus"
+      }
+    }
+  },
+  "components/schemas/OfferAttributesPatchOperationsInner": {
+    "type": "object",
+    "description": "Base type for attribute patch operations.",
+    "discriminator": {
+      "propertyName": "type",
+      "mapping": {
+        "upsert": "#/components/schemas/AttributeUpsertOperation",
+        "remove": "#/components/schemas/AttributeRemoveOperation"
+      }
+    },
+    "required": [
+      "type",
+      "id"
+    ],
+    "properties": {
+      "type": {
+        "type": "string"
+      },
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      }
+    }
+  },
+  "components/schemas/AttributeUpsertOperation": {
+    "description": "Add or overwrite an attribute by id.",
+    "allOf": [
+      {
+        "$ref": "#/components/schemas/OfferAttributesPatchOperationsInner"
+      },
+      {
+        "type": "object",
+        "required": [
+          "values"
+        ],
+        "properties": {
+          "lang": {
+            "$ref": "#/components/schemas/Lang"
+          },
+          "values": {
+            "type": "array",
+            "description": "Attribute values.",
+            "items": {
+              "$ref": "#/components/schemas/AttributeValueItem"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "components/schemas/AttributeRemoveOperation": {
+    "description": "Remove an attribute by id.",
+    "allOf": [
+      {
+        "$ref": "#/components/schemas/OfferAttributesPatchOperationsInner"
+      }
+    ]
+  },
+  "components/schemas/OfferAttributesPatch": {
+    "type": "object",
+    "description": "Ordered list of attribute patch operations.\nOperations are applied in array order — if the same attribute id appears more than once, the last operation wins.",
+    "properties": {
+      "operations": {
+        "type": "array",
+        "description": "Attribute operations to apply, executed in array order.",
+        "items": {
+          "$ref": "#/components/schemas/OfferAttributesPatchOperationsInner"
+        }
+      }
+    }
+  },
+  "components/schemas/AttachmentType": {
+    "type": "string",
+    "description": "The type of attachment that can be associated with an offer. It specifies the kind of document\nor file related to the item.",
+    "enum": [
+      "IMAGE",
+      "VIDEO",
+      "AUDIO",
+      "WARRANTY_CARD",
+      "MANUAL",
+      "ASSEMBLY_INSTRUCTION",
+      "SPECIFICATION_SHEET",
+      "CERTIFICATE",
+      "SIZE_CHART",
+      "PRODUCT_LABEL",
+      "ENERGY_LABEL",
+      "GENERAL_DOCUMENT",
+      "OTHER"
+    ]
+  },
+  "components/schemas/Url": {
+    "type": "string",
+    "format": "uri",
+    "description": "URL to the image or video resource that can be downloaded.",
+    "example": "https://example.com/api/v1/offers/2492b71e-46e3-4830-a9e1-d8cdbd1398f6/attachments/prettyProductPicture.jpg",
+    "maxLength": 2048
+  },
+  "components/schemas/Priority": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 1,
+    "maximum": 1000,
+    "description": "Display order priority - lower value means higher priority."
+  },
+  "components/schemas/AttachmentInfo": {
+    "type": "object",
+    "description": "Attachment.",
+    "required": [
+      "id",
+      "name",
+      "attachmentType",
+      "createdAt"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "name": {
+        "type": "string",
+        "maxLength": 500,
+        "example": "prettyProductPicture.jpg"
+      },
+      "attachmentType": {
+        "$ref": "#/components/schemas/AttachmentType"
+      },
+      "createdAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "url": {
+        "$ref": "#/components/schemas/Url"
+      },
+      "priority": {
+        "$ref": "#/components/schemas/Priority"
+      }
+    }
+  },
+  "components/schemas/Attachments": {
+    "type": "object",
+    "description": "Paged list of Attachments.",
+    "properties": {
+      "page": {
+        "$ref": "#/components/schemas/Page"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/AttachmentInfo"
+        }
+      }
+    }
+  },
+  "components/schemas/FilePayload": {
+    "type": "object",
+    "properties": {
+      "file": {
+        "type": "string",
+        "format": "binary",
+        "description": "File payload."
+      }
+    }
+  },
+  "components/schemas/AttachmentPriority": {
+    "type": "object",
+    "description": "Attachment and its priority (order).",
+    "required": [
+      "attachmentId",
+      "priority"
+    ],
+    "properties": {
+      "attachmentId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "priority": {
+        "$ref": "#/components/schemas/Priority"
+      }
+    }
+  },
+  "components/schemas/AttachmentPriorities": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/AttachmentPriority"
+    }
+  },
+  "components/schemas/AttachmentFile": {
+    "type": "string",
+    "format": "binary"
+  },
+  "components/schemas/OfferPromotionSet": {
+    "type": "object",
+    "description": "Promotion configuration to apply to an Offer.",
+    "required": [
+      "start",
+      "end",
+      "mode",
+      "value"
+    ],
+    "properties": {
+      "start": {
+        "description": "DateTime when the promotion starts. Must be before `end`. Seconds and fractions of a second are rounded down to whole minutes.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        ]
+      },
+      "end": {
+        "description": "DateTime when the promotion ends. Must be after `start`. Seconds and fractions of a second are rounded down to whole minutes.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        ]
+      },
+      "mode": {
+        "$ref": "#/components/schemas/PromotionMode"
+      },
+      "value": {
+        "type": "number",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "maximum": 99999999.99,
+        "multipleOf": 0.01,
+        "description": "Discount value. Must be greater than 0. Interpretation depends on `mode`.",
+        "example": 15
+      }
+    }
+  },
+  "components/schemas/CommandError": {
+    "type": "object",
+    "description": "Describes a single error that occurred while processing a Command.",
+    "required": [
+      "message"
+    ],
+    "properties": {
+      "fieldName": {
+        "type": "string",
+        "description": "Name of the field that the error relates to. Absent when the error is general and not related to a specific field."
+      },
+      "elementId": {
+        "description": "UUID of the specific element within an array field (e.g. product.attributes, price.deposits) that caused the error. Absent when fieldName does not refer to such an array.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          }
+        ]
+      },
+      "message": {
+        "type": "string",
+        "description": "Human-readable description of the error."
+      }
+    }
+  },
+  "components/schemas/OfferCommandStatusDetails": {
+    "description": "Offer Command status, including the reasons for failure when applicable.",
+    "type": "object",
+    "required": [
+      "commandId",
+      "status"
+    ],
+    "properties": {
+      "commandId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "status": {
+        "$ref": "#/components/schemas/CommandStatus"
+      },
+      "errors": {
+        "type": "array",
+        "description": "List of errors that caused the Command to fail. Present only when status is FAILURE.",
+        "items": {
+          "$ref": "#/components/schemas/CommandError"
+        }
+      }
+    }
+  },
+  "components/schemas/OfferEventType": {
+    "type": "string",
+    "enum": [
+      "CREATED",
+      "REJECTED",
+      "REOPENED",
+      "CLOSED",
+      "PUBLISHED",
+      "VALIDATION_FAILED",
+      "SOLDOUT",
+      "UPDATED"
+    ]
+  },
+  "components/schemas/OfferEventData": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "externalId": {
+        "$ref": "#/components/schemas/StringIdentifier"
+      }
+    }
+  },
+  "components/schemas/OfferEvent": {
+    "type": "object",
+    "description": "Offer Event.",
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "offer": {
+        "$ref": "#/components/schemas/OfferEventData"
+      },
+      "offerEventType": {
+        "$ref": "#/components/schemas/OfferEventType"
+      },
+      "occurredAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      }
+    }
+  },
+  "components/schemas/OffersEvents": {
+    "type": "object",
+    "description": "List of Offers Events.",
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/OfferEvent"
+        }
+      }
+    }
+  },
+  "components/schemas/ProductHint": {
+    "type": "object",
+    "description": "Product hint.",
+    "properties": {
+      "productId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "name": {
+        "$ref": "#/components/schemas/ProductName"
+      },
+      "description": {
+        "$ref": "#/components/schemas/ProductDescription"
+      },
+      "brand": {
+        "$ref": "#/components/schemas/ProductBrand"
+      },
+      "categoryId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "attributes": {
+        "type": "array",
+        "description": "Defined Values of Attributes related to Category.",
+        "items": {
+          "$ref": "#/components/schemas/AttributeValue"
+        }
+      },
+      "model": {
+        "$ref": "#/components/schemas/Model"
+      },
+      "superModel": {
+        "$ref": "#/components/schemas/SuperModel"
+      },
+      "manufacturerProductNumber": {
+        "$ref": "#/components/schemas/ManufacturerProductNumber"
+      },
+      "ean": {
+        "$ref": "#/components/schemas/Ean"
+      },
+      "dimension": {
+        "$ref": "#/components/schemas/Dimension"
+      }
+    }
+  },
+  "components/schemas/Hint": {
+    "type": "object",
+    "description": "Matching product related definitions.",
+    "properties": {
+      "product": {
+        "$ref": "#/components/schemas/ProductHint"
+      },
+      "gpsr": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/GpsrInfo"
+        }
+      }
+    }
+  },
+  "components/schemas/Hints": {
+    "type": "object",
+    "description": "Paged list of current ProductHints.",
+    "properties": {
+      "page": {
+        "$ref": "#/components/schemas/Page"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Hint"
+        }
+      }
+    }
+  },
+  "components/schemas/DepositLabel": {
+    "type": "object",
+    "description": "Deposit for a single item in product type label.",
+    "required": [
+      "name",
+      "depositType"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Deposit type name.",
+        "example": "Butelki PET i puszki metalowe"
+      },
+      "depositType": {
+        "$ref": "#/components/schemas/DepositType"
+      }
+    }
+  },
+  "components/schemas/OffersDepositTypes": {
+    "type": "object",
+    "description": "List of Offer Deposit Types",
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DepositLabel"
+        }
+      }
+    }
+  },
+  "components/schemas/OfferParticipationDeclaration": {
+    "type": "object",
+    "description": "Current declaration of the Offer's participation, applied program-wide (including future changes).",
+    "required": [
+      "declarationId",
+      "participationMode",
+      "createdAt"
+    ],
+    "properties": {
+      "declarationId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "participationMode": {
+        "$ref": "#/components/schemas/DeclaredParticipationMode"
+      },
+      "createdAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      }
+    }
+  },
+  "components/schemas/DiscountPercentage": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 100,
+    "multipleOf": 0.01,
+    "description": "Discount percentage the merchant declares to give in the campaign, e.g. `15.00` = 15%. Up to 2 decimal places.",
+    "example": 15
+  },
+  "components/schemas/CampaignDeclaration": {
+    "type": "object",
+    "description": "Current declaration of the Offer's participation in a single, specific price campaign.",
+    "required": [
+      "campaignId",
+      "declarationId",
+      "createdAt"
+    ],
+    "properties": {
+      "campaignId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "declarationId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "discountPercentage": {
+        "$ref": "#/components/schemas/DiscountPercentage"
+      },
+      "createdAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      }
+    }
+  },
+  "components/schemas/OfferCampaignDeclarations": {
+    "type": "object",
+    "description": "Declarations of an Offer's participation in the price program, wrapped in an object to allow future\nextension with program-specific declarations. Declarations are immutable; this API exposes\nread-only access.",
+    "required": [
+      "offerId",
+      "organizationId"
+    ],
+    "properties": {
+      "offerId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "organizationId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "declaration": {
+        "$ref": "#/components/schemas/OfferParticipationDeclaration"
+      },
+      "campaignDeclarations": {
+        "type": "array",
+        "description": "Current declarations of the Offer in specific price campaigns. Empty when there are none.",
+        "items": {
+          "$ref": "#/components/schemas/CampaignDeclaration"
+        }
+      }
+    }
+  },
+  "components/schemas/OfferCampaignDeclarationsList": {
+    "type": "object",
+    "description": "Paged list of Offer price program declaration aggregates.",
+    "properties": {
+      "page": {
+        "$ref": "#/components/schemas/Page"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/OfferCampaignDeclarations"
+        }
+      }
+    }
+  },
+  "components/schemas/OfferCampaignDeclarationProposal": {
+    "type": "object",
+    "description": "Declares a single Offer's participation in the price program, applied program-wide (including future changes).\nCreates a new immutable declaration record for the Offer.",
+    "required": [
+      "offerId",
+      "participationMode"
+    ],
+    "properties": {
+      "offerId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "participationMode": {
+        "$ref": "#/components/schemas/DeclaredParticipationMode"
+      }
+    }
+  },
+  "components/schemas/OfferCampaignDeclarationsProposal": {
+    "type": "array",
+    "description": "Batch of Offer price program declarations to set. One Command is issued per Offer.",
+    "minItems": 1,
+    "maxItems": 200,
+    "items": {
+      "$ref": "#/components/schemas/OfferCampaignDeclarationProposal"
+    }
+  },
+  "components/schemas/CampaignDeclarationCommandDetails": {
+    "type": "object",
+    "description": "Price program declaration Command issued for a single Offer, with id and status.",
+    "required": [
+      "commandId",
+      "offerId",
+      "status"
+    ],
+    "properties": {
+      "commandId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "offerId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "status": {
+        "$ref": "#/components/schemas/CommandStatus"
+      }
+    }
+  },
+  "components/schemas/CampaignDeclarationCommandStatusDetails": {
+    "type": "object",
+    "description": "Price program declaration Command status, including the created declaration id on success or the failure reasons.",
+    "required": [
+      "commandId",
+      "status"
+    ],
+    "properties": {
+      "commandId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "status": {
+        "$ref": "#/components/schemas/CommandStatus"
+      },
+      "declarationId": {
+        "description": "Id of the created declaration record. Present only when status is SUCCESS.",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/UuidIdentifier"
+          }
+        ]
+      },
+      "errors": {
+        "type": "array",
+        "description": "List of errors that caused the Command to fail. Present only when status is FAILURE.",
+        "items": {
+          "$ref": "#/components/schemas/CommandError"
+        }
+      }
+    }
+  },
+  "components/schemas/Campaign": {
+    "type": "object",
+    "description": "Price campaign available for declarations.",
+    "required": [
+      "id",
+      "name"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "name": {
+        "type": "string",
+        "description": "Campaign name.",
+        "example": "PRICE_HIT"
+      },
+      "description": {
+        "type": "string",
+        "description": "Campaign description.",
+        "example": "Cenowy Sztos - price hit campaign with InPost cost share."
+      }
+    }
+  },
+  "components/schemas/CampaignsList": {
+    "type": "object",
+    "description": "Paged list of available price campaigns.",
+    "properties": {
+      "page": {
+        "$ref": "#/components/schemas/Page"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Campaign"
+        }
+      }
+    }
+  },
+  "components/schemas/CampaignDiscountDeclarationProposal": {
+    "type": "object",
+    "description": "Declares a single Offer's discount percentage in a given price campaign.",
+    "required": [
+      "offerId",
+      "campaignId",
+      "discountPercentage"
+    ],
+    "properties": {
+      "offerId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "campaignId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "discountPercentage": {
+        "$ref": "#/components/schemas/DiscountPercentage"
+      }
+    }
+  },
+  "components/schemas/CampaignDiscountDeclarationProposals": {
+    "type": "array",
+    "description": "Batch of campaign discount declarations to set. One Command is issued per item.",
+    "minItems": 1,
+    "maxItems": 200,
+    "items": {
+      "$ref": "#/components/schemas/CampaignDiscountDeclarationProposal"
+    }
+  },
+  "components/schemas/OrderStatus": {
+    "type": "string",
+    "enum": [
+      "CREATED",
+      "ACCEPTED",
+      "REFUSED",
+      "REJECTED",
+      "CANCELED",
+      "UNKNOWN"
+    ],
+    "example": "CREATED",
+    "description": "Describes status of the order.\n* `CREATED` New order starts in that status.\n* `ACCEPTED` It can get accepted if it was paid. Merchant accepts it.\n* `CANCELED` Customer can make Order canceled if he decides not to continue purchase.\n* `REFUSED`  If Order cannot be served merchant can make it refused.\n* `REJECTED` If there is some technical difficulty and order cannot be continued system can make it rejected."
+  },
+  "components/schemas/OrderPaymentStatus": {
+    "type": "string",
+    "enum": [
+      "PAID",
+      "NOT_PAID"
+    ],
+    "example": "PAID",
+    "description": "Describes payment status of the order.\n* `PAID` Order has been paid.\n* `NOT_PAID` Order has not been paid yet."
+  },
+  "components/schemas/OrderSort": {
+    "type": "string",
+    "enum": [
+      "status",
+      "-status",
+      "updatedAt",
+      "-updatedAt",
+      "createdAt",
+      "-createdAt"
+    ],
+    "example": "-updatedAt"
+  },
+  "components/schemas/Customer": {
+    "type": "object",
+    "description": "Customer data.",
+    "required": [
+      "email",
+      "firstName",
+      "lastName",
+      "phoneNumber",
+      "address"
+    ],
+    "properties": {
+      "email": {
+        "type": "string"
+      },
+      "firstName": {
+        "type": "string",
+        "description": "Buyer first name."
+      },
+      "lastName": {
+        "type": "string",
+        "description": "Buyer last name."
+      },
+      "phoneNumber": {
+        "$ref": "#/components/schemas/PhoneNumber"
+      },
+      "address": {
+        "$ref": "#/components/schemas/Address"
+      }
+    }
+  },
+  "components/schemas/InvoiceDetails": {
+    "type": "object",
+    "description": "Details and data required to create Invoice.",
+    "required": [
+      "email",
+      "legalForm"
+    ],
+    "properties": {
+      "email": {
+        "type": "string"
+      },
+      "legalForm": {
+        "type": "string",
+        "enum": [
+          "PERSON",
+          "COMPANY",
+          "UNKNOWN"
+        ]
+      },
+      "companyName": {
+        "type": "string"
+      },
+      "firstName": {
+        "type": "string"
+      },
+      "lastName": {
+        "type": "string"
+      },
+      "taxIdPrefix": {
+        "type": "string"
+      },
+      "taxId": {
+        "type": "string"
+      },
+      "address": {
+        "$ref": "#/components/schemas/Address"
+      }
+    }
+  },
+  "components/schemas/DeliveryMethodType": {
+    "type": "string",
+    "description": "Type of delivery, which describes how package/s would be delivered directly to customer.",
+    "enum": [
+      "APM",
+      "COURIER",
+      "UNKNOWN"
+    ]
+  },
+  "components/schemas/PackageStatus": {
+    "deprecated": true,
+    "default": "UNKNOWN",
+    "type": "string",
+    "enum": [
+      "NEW",
+      "SENT",
+      "RECEIVED",
+      "UNKNOWN"
+    ],
+    "example": "SENT",
+    "description": "Reflects status of package of the Order items."
+  },
+  "components/schemas/Parcel": {
+    "type": "object",
+    "required": [
+      "trackingNumber",
+      "createdAt",
+      "status"
+    ],
+    "properties": {
+      "trackingNumber": {
+        "type": "string"
+      },
+      "createdAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "status": {
+        "$ref": "#/components/schemas/PackageStatus"
+      }
+    }
+  },
+  "components/schemas/Delivery": {
+    "type": "object",
+    "required": [
+      "deliveryType",
+      "parcels"
+    ],
+    "properties": {
+      "deliveryType": {
+        "$ref": "#/components/schemas/DeliveryMethodType"
+      },
+      "parcels": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Parcel"
+        }
+      },
+      "name": {
+        "type": "string"
+      },
+      "deliveryPoint": {
+        "type": "string"
+      },
+      "address": {
+        "$ref": "#/components/schemas/Address"
+      },
+      "email": {
+        "type": "string"
+      },
+      "phoneNumber": {
+        "$ref": "#/components/schemas/PhoneNumber"
+      },
+      "price": {
+        "$ref": "#/components/schemas/Money"
+      },
+      "expectedDeliveryDate": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "courierNote": {
+        "type": "string",
+        "description": "Additional information for the courier provided by the customer."
+      }
+    }
+  },
+  "components/schemas/OrderProduct": {
+    "type": "object",
+    "required": [
+      "productId",
+      "name"
+    ],
+    "properties": {
+      "productId": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "ean": {
+        "$ref": "#/components/schemas/Ean"
+      },
+      "sku": {
+        "$ref": "#/components/schemas/Sku"
+      }
+    }
+  },
+  "components/schemas/MoneyNonNegative": {
+    "type": "object",
+    "description": "Money - representation of amount and currency. Unlike Money, zero is allowed (e.g. free shipping).",
+    "required": [
+      "amount",
+      "currency"
+    ],
+    "properties": {
+      "amount": {
+        "type": "number",
+        "description": "Amount of money. If more decimal digits are provided than allowed, the value is rounded mathematically to two decimal places.",
+        "minimum": 0,
+        "maximum": 999999.99,
+        "multipleOf": 0.01,
+        "example": 0
+      },
+      "currency": {
+        "$ref": "#/components/schemas/Currency"
+      }
+    }
+  },
+  "components/schemas/DiscountSplit": {
+    "type": "object",
+    "description": "Split of the campaign discount between InPost and the merchant.\nInvariant: totalDiscount = inpostShare + merchantShare.\nAll amounts are expressed in the same currency.",
+    "required": [
+      "totalDiscount",
+      "inpostShare",
+      "merchantShare"
+    ],
+    "properties": {
+      "totalDiscount": {
+        "allOf": [
+          {
+            "description": "Total discount applied to the offer."
+          },
+          {
+            "$ref": "#/components/schemas/MoneyNonNegative"
+          }
+        ]
+      },
+      "inpostShare": {
+        "allOf": [
+          {
+            "description": "Part of the discount covered by InPost."
+          },
+          {
+            "$ref": "#/components/schemas/MoneyNonNegative"
+          }
+        ]
+      },
+      "merchantShare": {
+        "allOf": [
+          {
+            "description": "Part of the discount covered by the merchant."
+          },
+          {
+            "$ref": "#/components/schemas/MoneyNonNegative"
+          }
+        ]
+      }
+    }
+  },
+  "components/schemas/OrderOfferInfoProgramPrice": {
+    "type": "object",
+    "description": "Price program applied to the offer ('Cenowy Sztos'). Null if no price program is applied.",
+    "required": [
+      "price",
+      "discount"
+    ],
+    "properties": {
+      "price": {
+        "allOf": [
+          {
+            "description": "Product's price after applying the price program discount."
+          },
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ]
+      },
+      "discount": {
+        "allOf": [
+          {
+            "description": "Discount amount applied by the price program."
+          },
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ]
+      },
+      "discountSplit": {
+        "allOf": [
+          {
+            "description": "Split of the price program discount between InPost and the merchant."
+          },
+          {
+            "$ref": "#/components/schemas/DiscountSplit"
+          }
+        ]
+      }
+    }
+  },
+  "components/schemas/OrderOfferInfo": {
+    "type": "object",
+    "required": [
+      "offerId",
+      "product",
+      "price",
+      "finalPrice",
+      "basePrice"
+    ],
+    "properties": {
+      "offerId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "product": {
+        "$ref": "#/components/schemas/OrderProduct"
+      },
+      "price": {
+        "allOf": [
+          {
+            "description": "Deprecated in favor of finalPrice. Product's price including discounts if they exist (is equal to basePrice if there is no promotion or price program). Includes both promotion and price program discounts."
+          },
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ],
+        "deprecated": true
+      },
+      "finalPrice": {
+        "allOf": [
+          {
+            "description": "Product's price including discounts if they exist (is equal to basePrice if there is no promotion or price program). Includes both promotion and price program discounts."
+          },
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ]
+      },
+      "basePrice": {
+        "allOf": [
+          {
+            "description": "Product's price without discounts."
+          },
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ]
+      },
+      "promotionPrice": {
+        "allOf": [
+          {
+            "description": "Product's price with promotion applied."
+          },
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ]
+      },
+      "programPrice": {
+        "$ref": "#/components/schemas/OrderOfferInfoProgramPrice"
+      },
+      "externalId": {
+        "$ref": "#/components/schemas/StringIdentifier"
+      }
+    }
+  },
+  "components/schemas/OrderLineItem": {
+    "type": "object",
+    "required": [
+      "offer"
+    ],
+    "properties": {
+      "offer": {
+        "$ref": "#/components/schemas/OrderOfferInfo"
+      }
+    }
+  },
+  "components/schemas/PaymentType": {
+    "type": "string",
+    "enum": [
+      "CARD",
+      "CARD_TOKEN",
+      "GOOGLE_PAY",
+      "APPLE_PAY",
+      "BLIK_CODE",
+      "BLIK_TOKEN",
+      "PAY_BY_LINK",
+      "SHOPPING_LIMIT",
+      "DEFERRED_PAYMENT",
+      "CASH_ON_DELIVERY",
+      "UNKNOWN"
+    ]
+  },
+  "components/schemas/Payment": {
+    "type": "object",
+    "required": [
+      "paymentId",
+      "paymentType",
+      "paymentDate"
+    ],
+    "properties": {
+      "paymentId": {
+        "type": "string"
+      },
+      "paymentType": {
+        "$ref": "#/components/schemas/PaymentType"
+      },
+      "paymentDate": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      }
+    }
+  },
+  "components/schemas/PaymentDetails": {
+    "type": "object",
+    "required": [
+      "selectedPaymentType",
+      "payments"
+    ],
+    "properties": {
+      "selectedPaymentType": {
+        "$ref": "#/components/schemas/PaymentType"
+      },
+      "payments": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Payment"
+        }
+      }
+    }
+  },
+  "components/schemas/Order": {
+    "type": "object",
+    "description": "Placed Order object.",
+    "required": [
+      "id",
+      "organizationId",
+      "createdAt",
+      "status",
+      "delivery",
+      "orderLines",
+      "finalPrice",
+      "basePrice",
+      "paymentDetails"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/StringIdentifier"
+      },
+      "organizationId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "createdAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "updatedAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "status": {
+        "$ref": "#/components/schemas/OrderStatus"
+      },
+      "customer": {
+        "$ref": "#/components/schemas/Customer"
+      },
+      "invoice": {
+        "$ref": "#/components/schemas/InvoiceDetails"
+      },
+      "delivery": {
+        "$ref": "#/components/schemas/Delivery"
+      },
+      "orderLines": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/OrderLineItem"
+        }
+      },
+      "finalPrice": {
+        "allOf": [
+          {
+            "description": "Final price of the order including all discounts and delivery costs."
+          },
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ]
+      },
+      "basePrice": {
+        "allOf": [
+          {
+            "description": "Base price of the order without discounts and delivery costs."
+          },
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ]
+      },
+      "promotionPrice": {
+        "allOf": [
+          {
+            "description": "Price of the order with promotion applied without delivery costs."
+          },
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ]
+      },
+      "paymentDetails": {
+        "$ref": "#/components/schemas/PaymentDetails"
+      },
+      "comment": {
+        "type": "string"
+      }
+    }
+  },
+  "components/schemas/Orders": {
+    "type": "object",
+    "description": "Paged list of Orders.",
+    "properties": {
+      "page": {
+        "$ref": "#/components/schemas/Page"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Order"
+        }
+      }
+    }
+  },
+  "components/schemas/OrderEventType": {
+    "type": "string",
+    "enum": [
+      "CREATED",
+      "ACCEPTED",
+      "REFUSED",
+      "REJECTED",
+      "CANCELLED",
+      "PAID",
+      "PARTIALLY_REFUNDED",
+      "REFUNDED",
+      "SHIPPED",
+      "RETURN_CREATED",
+      "UPDATED"
+    ],
+    "example": "CREATED",
+    "description": "Types of events that can happen to an order."
+  },
+  "components/schemas/OrderEventData": {
+    "type": "object",
+    "required": [
+      "id"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/StringIdentifier"
+      }
+    }
+  },
+  "components/schemas/OrderEvent": {
+    "type": "object",
+    "description": "Order Event.",
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "order": {
+        "$ref": "#/components/schemas/OrderEventData"
+      },
+      "orderEventType": {
+        "$ref": "#/components/schemas/OrderEventType"
+      },
+      "occurredAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      }
+    }
+  },
+  "components/schemas/OrdersEvents": {
+    "type": "object",
+    "description": "Paged list of Orders events.",
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/OrderEvent"
+        }
+      }
+    }
+  },
+  "components/schemas/OrdersDeliveryMethods": {
+    "type": "array",
+    "description": "List of Orders delivery methods.",
+    "items": {
+      "$ref": "#/components/schemas/DeliveryMethodType"
+    }
+  },
+  "components/schemas/DeliveryMethod": {
+    "type": "object",
+    "required": [
+      "code",
+      "name"
+    ],
+    "properties": {
+      "code": {
+        "$ref": "#/components/schemas/DeliveryMethodType"
+      },
+      "name": {
+        "type": "string"
+      }
+    }
+  },
+  "components/schemas/OrdersDeliveryMethodsV2": {
+    "type": "array",
+    "description": "List of Orders delivery methods.",
+    "items": {
+      "$ref": "#/components/schemas/DeliveryMethod"
+    }
+  },
+  "components/schemas/ReturnStatus": {
+    "type": "string",
+    "enum": [
+      "NEW",
+      "ACCEPTED",
+      "REJECTED"
+    ],
+    "description": "Status of the return:\n* `NEW` - New return request\n* `ACCEPTED` - Accepted by merchant\n* `REJECTED` - Rejected by merchant\n"
+  },
+  "components/schemas/Client": {
+    "type": "object",
+    "description": "Client who made the return request.",
+    "required": [
+      "firstName",
+      "lastName",
+      "email",
+      "phoneNumber"
+    ],
+    "properties": {
+      "firstName": {
+        "type": "string",
+        "description": "Client first name.",
+        "example": "Jan"
+      },
+      "lastName": {
+        "type": "string",
+        "description": "Client last name.",
+        "example": "Kowalski"
+      },
+      "email": {
+        "type": "string",
+        "format": "email",
+        "description": "Client email address.",
+        "example": "jan.kowalski@example.com"
+      },
+      "phoneNumber": {
+        "$ref": "#/components/schemas/PhoneNumber"
+      }
+    }
+  },
+  "components/schemas/ReturnReason": {
+    "type": "object",
+    "description": "Reason for return.",
+    "properties": {
+      "id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Return reason identifier.",
+        "example": "123e4567-e89b-12d3-a456-426614174300"
+      },
+      "text": {
+        "type": "string",
+        "description": "Return reason text.",
+        "example": "Product defect"
+      }
+    }
+  },
+  "components/schemas/Product": {
+    "type": "object",
+    "properties": {
+      "productId": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "ean": {
+        "$ref": "#/components/schemas/Ean"
+      },
+      "productUrl": {
+        "type": "string",
+        "example": "https://example.com/product"
+      },
+      "imageUrl": {
+        "type": "string",
+        "example": "https://example.com/image.png"
+      },
+      "quantity": {
+        "type": "integer",
+        "format": "int32",
+        "example": 1
+      },
+      "returnReason": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "productId",
+      "name"
+    ]
+  },
+  "components/schemas/OfferInfo": {
+    "type": "object",
+    "description": "Basic information about the product offer.",
+    "required": [
+      "offerId",
+      "product",
+      "price"
+    ],
+    "properties": {
+      "offerId": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "product": {
+        "$ref": "#/components/schemas/Product"
+      },
+      "price": {
+        "$ref": "#/components/schemas/Money"
+      }
+    },
+    "example": {
+      "offerId": "123e4567-e89b-12d3-a456-426614174000",
+      "product": {
+        "productId": "prod-001",
+        "name": "Classic men's jeans"
+      },
+      "price": {
+        "amount": 99.99,
+        "currency": "PLN"
+      }
+    }
+  },
+  "components/schemas/LineItem": {
+    "type": "object",
+    "required": [
+      "offer"
+    ],
+    "properties": {
+      "offer": {
+        "$ref": "#/components/schemas/OfferInfo"
+      }
+    }
+  },
+  "components/schemas/TrackingNumber": {
+    "type": "string",
+    "description": "Tracking number identifier.",
+    "example": "PKG789456123"
+  },
+  "components/schemas/ReturnOrderSummary": {
+    "deprecated": true,
+    "type": "object",
+    "description": "Order financial summary for the return. Only present when fetching a single return.",
+    "properties": {
+      "orderId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "merchantOrderId": {
+        "$ref": "#/components/schemas/StringIdentifier"
+      },
+      "orderCreated": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "orderValue": {
+        "$ref": "#/components/schemas/Money"
+      },
+      "shippingCost": {
+        "$ref": "#/components/schemas/Money"
+      },
+      "totalOrderValue": {
+        "$ref": "#/components/schemas/Money"
+      }
+    }
+  },
+  "components/schemas/Return": {
+    "deprecated": true,
+    "type": "object",
+    "description": "Return return details",
+    "required": [
+      "id",
+      "orderId",
+      "client",
+      "orderLines",
+      "status",
+      "createdAt"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "orderId": {
+        "$ref": "#/components/schemas/StringIdentifier"
+      },
+      "client": {
+        "$ref": "#/components/schemas/Client"
+      },
+      "returnReason": {
+        "$ref": "#/components/schemas/ReturnReason"
+      },
+      "orderLines": {
+        "type": "array",
+        "description": "Order line items.",
+        "items": {
+          "$ref": "#/components/schemas/LineItem"
+        }
+      },
+      "trackingNumber": {
+        "$ref": "#/components/schemas/TrackingNumber"
+      },
+      "originalTrackingNumber": {
+        "$ref": "#/components/schemas/TrackingNumber"
+      },
+      "status": {
+        "$ref": "#/components/schemas/ReturnStatus"
+      },
+      "createdAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "expiresAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "deliveredAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "displayId": {
+        "type": "string",
+        "description": "Human-readable identifier for customer communication. Null for legacy records."
+      },
+      "organizationName": {
+        "type": "string",
+        "description": "Organization (shop/brand) display name."
+      },
+      "description": {
+        "type": "string",
+        "description": "Customer's message describing the return reason."
+      },
+      "parcelSize": {
+        "type": "string",
+        "description": "Size of the return parcel (A, B, C, D).",
+        "example": "A"
+      },
+      "returnAddress": {
+        "type": "string",
+        "description": "Return address for sending the product back."
+      },
+      "returnMethod": {
+        "type": "string",
+        "description": "Method used for the return (APM, SELF, COURIER).",
+        "example": "COURIER"
+      },
+      "source": {
+        "type": "string",
+        "description": "Who created the return (USER, ADMIN).",
+        "example": "USER"
+      },
+      "rejectReason": {
+        "type": "string",
+        "description": "Localized rejection reason (per Accept-Language). Only present when fetching a single return."
+      },
+      "refundId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "refundStatus": {
+        "type": "string",
+        "description": "Status of the refund linked to this return (NEW, REFUNDED, PARTIALLY_REFUNDED, DECLINED). Only present when fetching a single return.",
+        "example": "REFUNDED"
+      },
+      "refundAmount": {
+        "$ref": "#/components/schemas/Money"
+      },
+      "remainingRefundAmount": {
+        "$ref": "#/components/schemas/MoneyNonNegative"
+      },
+      "order": {
+        "$ref": "#/components/schemas/ReturnOrderSummary"
+      }
+    }
+  },
+  "components/schemas/ReturnList": {
+    "deprecated": true,
+    "type": "object",
+    "description": "Paginated list of returns",
+    "properties": {
+      "page": {
+        "$ref": "#/components/schemas/Page"
+      },
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Return"
+        }
+      }
+    }
+  },
+  "components/schemas/SuccessResponse": {
+    "type": "object",
+    "description": "Standard success response.",
+    "properties": {
+      "message": {
+        "type": "string",
+        "description": "Success message.",
+        "example": "Return status updated successfully"
+      }
+    }
+  },
+  "components/schemas/RefundRequest": {
+    "deprecated": true,
+    "type": "object",
+    "description": "Optional amount, if not provided processing whole refund.",
+    "required": [
+      "amount"
+    ],
+    "properties": {
+      "amount": {
+        "$ref": "#/components/schemas/Money"
+      }
+    }
+  },
+  "components/schemas/RefundStatus": {
+    "deprecated": true,
+    "type": "string",
+    "enum": [
+      "PENDING",
+      "SUCCESS",
+      "FAILED"
+    ],
+    "description": "Status of the refund:\n* `PENDING` - Refund is being processed\n* `SUCCESS` - Refund completed successfully\n* `FAILED` - Refund failed"
+  },
+  "components/schemas/RefundResponse": {
+    "deprecated": true,
+    "type": "object",
+    "properties": {
+      "refundAmount": {
+        "$ref": "#/components/schemas/Money"
+      },
+      "status": {
+        "$ref": "#/components/schemas/RefundStatus"
+      },
+      "description": {
+        "type": "string",
+        "description": "Description of the refund request.",
+        "example": "Refund requested by merchant."
+      }
+    }
+  },
+  "components/schemas/ResolutionQuery": {
+    "deprecated": true,
+    "type": "string",
+    "description": "Resolution decision describing how the claim was actually resolved.\nUsed for filtering claims by their resolution.",
+    "enum": [
+      "REJECTED",
+      "PARTIAL_REFUND",
+      "REFUND"
+    ]
+  },
+  "components/schemas/RequestedClaimState": {
+    "deprecated": true,
+    "type": "string",
+    "enum": [
+      "APPROVED",
+      "REJECTED",
+      "RESOLUTION_IN_PROGRESS"
+    ],
+    "description": "Current state of the Claim in the processing workflow. Provided for claim filtering."
+  },
+  "components/schemas/ClaimSort": {
+    "deprecated": true,
+    "type": "string",
+    "enum": [
+      "expires_at",
+      "-expires_at",
+      "state",
+      "-state",
+      "submission_date",
+      "-submission_date"
+    ],
+    "default": "submission_date",
+    "example": "submission_date"
+  },
+  "components/schemas/ClaimOrderDetails": {
+    "deprecated": true,
+    "type": "object",
+    "properties": {
+      "orderId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      }
+    }
+  },
+  "components/schemas/ClaimState": {
+    "deprecated": true,
+    "type": "string",
+    "enum": [
+      "APPROVED",
+      "REJECTED",
+      "RESOLUTION_IN_PROGRESS"
+    ],
+    "description": "Current state of the Claim in the processing workflow.",
+    "example": "APPROVED"
+  },
+  "components/schemas/ClaimantSummary": {
+    "deprecated": true,
+    "type": "object",
+    "description": "Basic information about the person making the claim for listing views.",
+    "required": [
+      "email",
+      "firstName",
+      "lastName",
+      "phoneNumber"
+    ],
+    "properties": {
+      "email": {
+        "type": "string",
+        "example": "john.doe@example.com"
+      },
+      "firstName": {
+        "type": "string",
+        "description": "Customer first name.",
+        "example": "John"
+      },
+      "lastName": {
+        "type": "string",
+        "description": "Customer last name.",
+        "example": "Doe"
+      },
+      "phoneNumber": {
+        "$ref": "#/components/schemas/PhoneNumber"
+      }
+    }
+  },
+  "components/schemas/ClaimResolution": {
+    "deprecated": true,
+    "type": "string",
+    "enum": [
+      "REJECTED",
+      "PARTIAL_REFUND",
+      "REFUND"
+    ],
+    "nullable": true,
+    "description": "Resolution decision for the claim, if available."
+  },
+  "components/schemas/RequestedResolution": {
+    "deprecated": true,
+    "type": "string",
+    "enum": [
+      "PARTIAL_REFUND",
+      "REFUND"
+    ],
+    "description": "Requested resolution method for the claim.",
+    "example": "REFUND"
+  },
+  "components/schemas/ClaimSpecificationSummary": {
+    "deprecated": true,
+    "type": "object",
+    "description": "Summary of the claim specification for listing views.",
+    "required": [
+      "claimTypeDescription",
+      "requestedResolution"
+    ],
+    "properties": {
+      "claimTypeDescription": {
+        "type": "string",
+        "description": "Localized description for the Claim Type based on Accept-Language header.",
+        "maxLength": 255,
+        "example": "Product does not have the properties stated in the offer."
+      },
+      "requestedResolution": {
+        "$ref": "#/components/schemas/RequestedResolution"
+      }
+    }
+  },
+  "components/schemas/ClaimSummaryResponse": {
+    "deprecated": true,
+    "type": "object",
+    "description": "Condensed claim information for listing views.",
+    "required": [
+      "claimId",
+      "createdAt",
+      "expiresAt",
+      "relatedOrder",
+      "state"
+    ],
+    "properties": {
+      "claimId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "createdAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "expiresAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "relatedOrder": {
+        "$ref": "#/components/schemas/ClaimOrderDetails"
+      },
+      "state": {
+        "$ref": "#/components/schemas/ClaimState"
+      },
+      "claimant": {
+        "$ref": "#/components/schemas/ClaimantSummary"
+      },
+      "resolution": {
+        "$ref": "#/components/schemas/ClaimResolution"
+      },
+      "specification": {
+        "$ref": "#/components/schemas/ClaimSpecificationSummary"
+      }
+    }
+  },
+  "components/schemas/ClaimListResponse": {
+    "deprecated": true,
+    "type": "object",
+    "description": "Paged list of claims.",
+    "required": [
+      "items",
+      "page"
+    ],
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ClaimSummaryResponse"
+        }
+      },
+      "page": {
+        "$ref": "#/components/schemas/Page"
+      }
+    }
+  },
+  "components/schemas/Claimant": {
+    "deprecated": true,
+    "type": "object",
+    "description": "Information about the person making the claim.",
+    "required": [
+      "email",
+      "firstName",
+      "lastName",
+      "phoneNumber"
+    ],
+    "properties": {
+      "email": {
+        "type": "string",
+        "format": "email",
+        "example": "john.doe@example.com"
+      },
+      "firstName": {
+        "type": "string",
+        "description": "Customer first name.",
+        "example": "John"
+      },
+      "lastName": {
+        "type": "string",
+        "description": "Customer last name.",
+        "example": "Doe"
+      },
+      "phoneNumber": {
+        "$ref": "#/components/schemas/PhoneNumber"
+      },
+      "address": {
+        "$ref": "#/components/schemas/Address"
+      }
+    }
+  },
+  "components/schemas/ClaimType": {
+    "deprecated": true,
+    "type": "object",
+    "description": "Type of claim being submitted (reason for complaint). The description is located based on the Accept-Language header.",
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "description": {
+        "type": "string",
+        "description": "Localized description for the Claim Type based on Accept-Language header.",
+        "example": "Product does not have the properties stated in the offer."
+      }
+    }
+  },
+  "components/schemas/ClaimsAttachmentType": {
+    "deprecated": true,
+    "type": "string",
+    "enum": [
+      "GENERAL_DOCUMENT",
+      "IMAGE",
+      "VIDEO",
+      "PDF"
+    ],
+    "description": "Types of attachments. These types map to specific MIME types as follows:\n\n| AttachmentType    | Associated MIME Types                                  |\n|-------------------|--------------------------------------------------------|\n| `GENERAL_DOCUMENT`  | `application/octet-stream` and other document formats    |\n| `IMAGE`             | `image/jpeg`, `image/png`, `image/gif` and other images     |\n| `VIDEO`             | `video/mp4`, `video/avi` and other video formats          |\n| `PDF`               | `application/pdf`                                        |\n\nThe specific MIME type of each attachment is provided in the `contentType` property.",
+    "example": "IMAGE"
+  },
+  "components/schemas/Attachment": {
+    "deprecated": true,
+    "type": "object",
+    "description": "Details of an attachment associated with a claim, such as images or documents supporting the claim.",
+    "required": [
+      "id",
+      "type"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "type": {
+        "$ref": "#/components/schemas/ClaimsAttachmentType"
+      },
+      "contentType": {
+        "type": "string",
+        "description": "MIME type of the attachment.",
+        "example": "application/pdf"
+      },
+      "filename": {
+        "type": "string",
+        "description": "Original filename of the attachment.",
+        "example": "product_defect.jpg"
+      },
+      "size": {
+        "type": "integer",
+        "format": "int64",
+        "description": "Size of the attachment in bytes.",
+        "example": 234567
+      }
+    }
+  },
+  "components/schemas/ClaimSpecification": {
+    "deprecated": true,
+    "type": "object",
+    "description": "Detailed specification of the claim.",
+    "required": [
+      "claimType",
+      "issueDescription",
+      "requestedResolution"
+    ],
+    "properties": {
+      "claimType": {
+        "$ref": "#/components/schemas/ClaimType"
+      },
+      "issueDescription": {
+        "type": "string",
+        "description": "Detailed description of the issue leading to the claim.",
+        "maxLength": 1000,
+        "example": "Product incomplete, missing spare part."
+      },
+      "requestedResolution": {
+        "$ref": "#/components/schemas/RequestedResolution"
+      },
+      "partialRefundPercent": {
+        "type": "number",
+        "format": "float",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Requested percentage of refund amount. Only applicable when requestedResolution is PARTIAL_REFUND.",
+        "example": 50
+      },
+      "supportingDocuments": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Attachment"
+        }
+      }
+    }
+  },
+  "components/schemas/ClaimResponse": {
+    "deprecated": true,
+    "type": "object",
+    "description": "Details of a claim.",
+    "required": [
+      "claimId",
+      "createdAt",
+      "claimant",
+      "expiresAt",
+      "orderLines",
+      "relatedOrder",
+      "specification",
+      "state"
+    ],
+    "properties": {
+      "claimId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "createdAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "claimant": {
+        "$ref": "#/components/schemas/Claimant"
+      },
+      "expiresAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "orderLines": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/LineItem"
+        }
+      },
+      "relatedOrder": {
+        "$ref": "#/components/schemas/ClaimOrderDetails"
+      },
+      "resolution": {
+        "$ref": "#/components/schemas/ClaimResolution"
+      },
+      "specification": {
+        "$ref": "#/components/schemas/ClaimSpecification"
+      },
+      "state": {
+        "$ref": "#/components/schemas/ClaimState"
+      },
+      "updatedAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      }
+    }
+  },
+  "components/schemas/ResolutionDescription": {
+    "deprecated": true,
+    "type": "object",
+    "properties": {
+      "description": {
+        "type": "string",
+        "description": "Optional comment for the resolution decision.",
+        "maxLength": 1000,
+        "example": "After analyzing the documentation provided, we decided to reject the complaint."
+      }
+    }
+  },
+  "components/schemas/ClaimTypes": {
+    "type": "object",
+    "description": "List of claim types retrieved successfully.",
+    "properties": {
+      "data": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ClaimType"
+        }
+      }
+    }
+  },
+  "components/schemas/RefundCaseStatus": {
+    "type": "string",
+    "description": "Status of the refund case.",
+    "enum": [
+      "NEW",
+      "ACCEPTED",
+      "REJECTED"
+    ],
+    "example": "NEW"
+  },
+  "components/schemas/RefundPaymentStatus": {
+    "type": "string",
+    "description": "Detailed processing status of the refund payment.",
+    "enum": [
+      "NEW",
+      "REFUNDED",
+      "PARTIALLY_REFUNDED",
+      "DECLINED"
+    ],
+    "example": "REFUNDED"
+  },
+  "components/schemas/RefundSortBy": {
+    "type": "string",
+    "description": "Field to sort refunds by.",
+    "enum": [
+      "DATE_SUBMITTED",
+      "DECISION_DUE_DATE",
+      "LAST_UPDATED"
+    ],
+    "default": "LAST_UPDATED",
+    "example": "LAST_UPDATED"
+  },
+  "components/schemas/CustomerContact": {
+    "type": "object",
+    "description": "Customer contact information.",
+    "properties": {
+      "fullName": {
+        "type": "string",
+        "description": "Concatenated customer first and last name.",
+        "example": "John Doe"
+      },
+      "email": {
+        "type": "string",
+        "format": "email",
+        "description": "Customer email address.",
+        "example": "john.doe@example.com"
+      },
+      "phone": {
+        "$ref": "#/components/schemas/PhoneNumber"
+      },
+      "address": {
+        "type": "string",
+        "nullable": true,
+        "description": "Customer address.",
+        "example": "ul. Lipowa 5, 00-002 Warszawa, Polska"
+      }
+    }
+  },
+  "components/schemas/RefundSource": {
+    "type": "string",
+    "description": "Origin of the refund. INDEPENDENT for standalone refunds.",
+    "enum": [
+      "INDEPENDENT",
+      "RETURN",
+      "CLAIM"
+    ],
+    "example": "RETURN"
+  },
+  "components/schemas/RefundCreatedBy": {
+    "type": "string",
+    "description": "Indicates who created the refund.",
+    "enum": [
+      "USER",
+      "ADMIN",
+      "MERCHANT"
+    ],
+    "example": "ADMIN"
+  },
+  "components/schemas/RefundListItem": {
+    "type": "object",
+    "description": "Condensed refund information for listing views.",
+    "required": [
+      "id",
+      "submissionId",
+      "dateSubmitted",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Unique refund identifier.",
+        "example": "423e4567-e89b-12d3-a456-426614174003"
+      },
+      "submissionId": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Submission identifier visible to the merchant (user-friendly identifier).",
+        "example": "423e4567-e89b-12d3-a456-426614174001"
+      },
+      "displayId": {
+        "type": "string",
+        "nullable": true,
+        "description": "Human-readable identifier for customer communication. Null for legacy records.",
+        "example": "RF-ORDER123-1"
+      },
+      "dateSubmitted": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        ],
+        "description": "Date when the refund was submitted."
+      },
+      "decisionDueDate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        ],
+        "type": "string",
+        "nullable": true,
+        "description": "Due date for the decision."
+      },
+      "status": {
+        "$ref": "#/components/schemas/RefundCaseStatus"
+      },
+      "updatedAt": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        ],
+        "type": "string",
+        "nullable": true,
+        "description": "Date when the refund was last updated."
+      },
+      "orderId": {
+        "type": "string",
+        "nullable": true,
+        "description": "Merchant's order identifier.",
+        "example": "ORD-2025-12345"
+      },
+      "dateOrdered": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        ],
+        "type": "string",
+        "nullable": true,
+        "description": "Date when the order was placed."
+      },
+      "customerContact": {
+        "$ref": "#/components/schemas/CustomerContact"
+      },
+      "refundAmount": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ],
+        "type": "object",
+        "nullable": true,
+        "description": "Refund amount with currency."
+      },
+      "refundPaymentStatus": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RefundPaymentStatus"
+          }
+        ],
+        "type": "string",
+        "nullable": true,
+        "description": "Status of money payment to the customer (`RefundPaymentStatus`)."
+      },
+      "refundSource": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RefundSource"
+          }
+        ],
+        "type": "string",
+        "nullable": true,
+        "description": "Origin of the refund (standalone, return- or claim-based)."
+      },
+      "source": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RefundCreatedBy"
+          }
+        ],
+        "type": "string",
+        "nullable": true,
+        "description": "Indicates who created the refund."
+      }
+    }
+  },
+  "components/schemas/RefundListResponse": {
+    "type": "object",
+    "description": "Paged list of refunds for an organization.",
+    "required": [
+      "items",
+      "page"
+    ],
+    "properties": {
+      "items": {
+        "type": "array",
+        "description": "Refunds for the current page.",
+        "items": {
+          "$ref": "#/components/schemas/RefundListItem"
+        }
+      },
+      "page": {
+        "$ref": "#/components/schemas/Page"
+      }
+    },
+    "example": {
+      "items": [
+        {
+          "id": "423e4567-e89b-12d3-a456-426614174003",
+          "submissionId": "423e4567-e89b-12d3-a456-426614174001",
+          "displayId": "RF-ORDER123-1",
+          "dateSubmitted": "2025-10-01T12:00:00Z",
+          "decisionDueDate": "2025-10-15T23:59:59Z",
+          "status": "NEW",
+          "updatedAt": "2025-10-10T09:00:00Z",
+          "orderId": "ORD-2025-12345",
+          "dateOrdered": "2025-09-15T10:30:00Z",
+          "customerContact": {
+            "fullName": "John Doe",
+            "email": "john.doe@example.com",
+            "phone": "+48123456789",
+            "address": "ul. Lipowa 5, 00-002 Warszawa, Polska"
+          },
+          "refundAmount": {
+            "amount": 99.99,
+            "currency": "PLN"
+          },
+          "refundPaymentStatus": "REFUNDED",
+          "refundSource": "RETURN",
+          "source": "ADMIN"
+        }
+      ],
+      "page": {
+        "limit": 10,
+        "offset": 0,
+        "total": 1
+      }
+    }
+  },
+  "components/schemas/RefundItemRequest": {
+    "type": "object",
+    "description": "Single product line to be refunded.",
+    "required": [
+      "productId",
+      "refundAmount",
+      "quantity",
+      "refundReasonId"
+    ],
+    "properties": {
+      "productId": {
+        "type": "string",
+        "description": "Product identifier.",
+        "example": "PROD-001"
+      },
+      "refundAmount": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ],
+        "description": "Amount to refund for this product line (with currency)."
+      },
+      "quantity": {
+        "type": "integer",
+        "format": "int32",
+        "minimum": 1,
+        "description": "Number of items to refund.",
+        "example": 2
+      },
+      "refundReasonId": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Identifier of the refund reason (from the dictionary).",
+        "example": "123e4567-e89b-12d3-a456-426614174000"
+      }
+    }
+  },
+  "components/schemas/RefundCreateRequest": {
+    "type": "object",
+    "description": "Request to create an independent refund (not tied to a return or claim) for an order, itemized by product.",
+    "required": [
+      "items",
+      "orderId",
+      "message"
+    ],
+    "properties": {
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "description": "Products to be refunded.",
+        "items": {
+          "$ref": "#/components/schemas/RefundItemRequest"
+        }
+      },
+      "orderId": {
+        "type": "string",
+        "description": "Merchant order id of the order to refund.",
+        "example": "ORD-2025-12345"
+      },
+      "message": {
+        "type": "string",
+        "description": "Reason/message describing the refund.",
+        "example": "Customer requested a refund due to damaged items."
+      }
+    }
+  },
+  "components/schemas/RefundCreateResponse": {
+    "type": "object",
+    "description": "Result of creating an independent refund.",
+    "required": [
+      "refundId",
+      "status"
+    ],
+    "properties": {
+      "refundId": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Unique identifier of the created refund.",
+        "example": "723e4567-e89b-12d3-a456-426614174006"
+      },
+      "status": {
+        "$ref": "#/components/schemas/RefundCaseStatus"
+      }
+    }
+  },
+  "components/schemas/RefundRequestV2": {
+    "type": "object",
+    "description": "Optional body to define amount to be refunded, if not provided processing whole refund.",
+    "properties": {
+      "amount": {
+        "$ref": "#/components/schemas/Money"
+      }
+    }
+  },
+  "components/schemas/RefundStatusV2": {
+    "type": "string",
+    "enum": [
+      "PENDING",
+      "SUCCESS",
+      "FAILED"
+    ],
+    "description": "Status of the refund:\n* `PENDING` - Refund is being processed\n* `SUCCESS` - Refund completed successfully\n* `FAILED` - Refund failed"
+  },
+  "components/schemas/RefundResponseV2": {
+    "type": "object",
+    "description": "Result of creating an order-level refund.",
+    "properties": {
+      "refundId": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Unique identifier of the created refund.",
+        "example": "723e4567-e89b-12d3-a456-426614174006"
+      },
+      "refundAmount": {
+        "$ref": "#/components/schemas/Money"
+      },
+      "status": {
+        "$ref": "#/components/schemas/RefundStatusV2"
+      },
+      "description": {
+        "type": "string",
+        "description": "Description of the refund request.",
+        "example": "Refund requested by merchant."
+      }
+    }
+  },
+  "components/schemas/RefundPaymentDeclinedReason": {
+    "type": "string",
+    "description": "Reason why the refund payment was declined.",
+    "enum": [
+      "MERCHANT_INSUFFICIENT_BALANCE",
+      "TOTAL_ORDER_REFUNDS_AMOUNT_EXCEEDED"
+    ],
+    "example": "MERCHANT_INSUFFICIENT_BALANCE"
+  },
+  "components/schemas/RefundOrder": {
+    "type": "object",
+    "description": "Order information related to the refund.",
+    "required": [
+      "orderId"
+    ],
+    "properties": {
+      "orderId": {
+        "type": "string",
+        "description": "Merchant's order identifier.",
+        "example": "ORD-2025-12345"
+      },
+      "orderCreated": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        ],
+        "type": "string",
+        "nullable": true,
+        "description": "Date when the order was placed."
+      },
+      "orderValue": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ],
+        "type": "object",
+        "nullable": true,
+        "description": "Products value only (excluding shipping cost)."
+      },
+      "shippingCost": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MoneyNonNegative"
+          }
+        ],
+        "type": "object",
+        "nullable": true,
+        "description": "Shipping/delivery cost. 0.00 means free shipping; null means the value is unknown."
+      },
+      "totalOrderValue": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ],
+        "type": "object",
+        "nullable": true,
+        "description": "Total order value (products + shipping cost)."
+      }
+    }
+  },
+  "components/schemas/RefundReturnedProduct": {
+    "type": "object",
+    "description": "Detailed information about a product covered by the refund.",
+    "properties": {
+      "id": {
+        "type": "string",
+        "nullable": true,
+        "description": "Product identifier."
+      },
+      "name": {
+        "type": "string",
+        "nullable": true,
+        "description": "Product name."
+      },
+      "ean": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Ean"
+          }
+        ],
+        "type": "string",
+        "nullable": true,
+        "description": "Product EAN code."
+      },
+      "productUrl": {
+        "type": "string",
+        "nullable": true,
+        "description": "URL to the product page."
+      },
+      "imageUrl": {
+        "type": "string",
+        "nullable": true,
+        "description": "URL to the product image."
+      },
+      "quantity": {
+        "type": "integer",
+        "format": "int32",
+        "nullable": true,
+        "description": "Quantity of the product."
+      },
+      "purchaseAmount": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ],
+        "type": "object",
+        "nullable": true,
+        "description": "Unit purchase amount."
+      },
+      "returnReason": {
+        "type": "string",
+        "description": "Return reason"
+      }
+    }
+  },
+  "components/schemas/RefundDetails": {
+    "type": "object",
+    "description": "Detailed information about a single refund.",
+    "required": [
+      "id",
+      "submissionId",
+      "dateSubmitted",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Unique refund identifier.",
+        "example": "423e4567-e89b-12d3-a456-426614174003"
+      },
+      "submissionId": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Submission identifier visible to the merchant (user-friendly identifier).",
+        "example": "423e4567-e89b-12d3-a456-426614174001"
+      },
+      "displayId": {
+        "type": "string",
+        "nullable": true,
+        "description": "Human-readable identifier for customer communication. Null for legacy records.",
+        "example": "RF-ORDER123-1"
+      },
+      "dateSubmitted": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        ],
+        "description": "Date when the refund was submitted."
+      },
+      "status": {
+        "$ref": "#/components/schemas/RefundCaseStatus"
+      },
+      "updatedAt": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/GenericDateTime"
+          }
+        ],
+        "type": "string",
+        "nullable": true,
+        "description": "Date when the refund was last updated."
+      },
+      "customerContact": {
+        "$ref": "#/components/schemas/CustomerContact"
+      },
+      "refundAmount": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ],
+        "type": "object",
+        "nullable": true,
+        "description": "Refund amount with currency."
+      },
+      "refundPaymentStatus": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RefundPaymentStatus"
+          }
+        ],
+        "type": "string",
+        "nullable": true,
+        "description": "Status of money payment to the customer (`RefundPaymentStatus`)."
+      },
+      "refundSource": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RefundSource"
+          }
+        ],
+        "type": "string",
+        "nullable": true,
+        "description": "Origin of the refund (standalone, return- or claim-based)."
+      },
+      "source": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RefundCreatedBy"
+          }
+        ],
+        "type": "string",
+        "nullable": true,
+        "description": "Indicates who created the refund."
+      },
+      "returnReason": {
+        "type": "string",
+        "nullable": true,
+        "description": "Human-readable reason for the return/refund (translated).",
+        "example": "Damaged product"
+      },
+      "rejectReason": {
+        "type": "string",
+        "nullable": true,
+        "description": "Reason why the refund was rejected, if applicable."
+      },
+      "paymentDeclinedReason": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/RefundPaymentDeclinedReason"
+          }
+        ],
+        "type": "string",
+        "nullable": true,
+        "description": "Reason why the refund payment was declined, if applicable."
+      },
+      "order": {
+        "$ref": "#/components/schemas/RefundOrder"
+      },
+      "returnedProducts": {
+        "type": "array",
+        "nullable": true,
+        "description": "Products covered by the refund.",
+        "items": {
+          "$ref": "#/components/schemas/RefundReturnedProduct"
+        }
+      }
+    }
+  },
+  "components/schemas/RefundCalculation": {
+    "type": "object",
+    "description": "Calculated refund amount for a refund — the product amount and the shipping cost portion that would be refunded. Read-only preview; does not change the refund.\n",
+    "required": [
+      "refundAmount",
+      "shippingCost"
+    ],
+    "properties": {
+      "refundAmount": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Money"
+          }
+        ],
+        "description": "Amount to be refunded for products (excluding shipping)."
+      },
+      "shippingCost": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MoneyNonNegative"
+          }
+        ],
+        "description": "Shipping cost portion included in the refund. 0.00 if no shipping portion is eligible (e.g. free shipping)."
+      }
+    }
+  },
+  "components/schemas/ReturnMethod": {
+    "type": "string",
+    "enum": [
+      "APM",
+      "SELF",
+      "COURIER"
+    ],
+    "description": "Method used for the return:\n* `APM` - dropped off at an Automated Parcel Machine\n* `SELF` - shipped independently by the client\n* `COURIER` - picked up by courier"
+  },
+  "components/schemas/ReturnSource": {
+    "type": "string",
+    "enum": [
+      "USER",
+      "ADMIN"
+    ],
+    "description": "Who created the return:\n* `USER` - created by the client\n* `ADMIN` - created by an organization administrator"
+  },
+  "components/schemas/ReturnListItem": {
+    "type": "object",
+    "description": "Return summary for list endpoints.",
+    "required": [
+      "id",
+      "orderId",
+      "client",
+      "orderLines",
+      "status",
+      "createdAt"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "orderId": {
+        "$ref": "#/components/schemas/StringIdentifier"
+      },
+      "client": {
+        "$ref": "#/components/schemas/Client"
+      },
+      "displayId": {
+        "type": "string",
+        "description": "Human-readable identifier for customer communication. Null for legacy records."
+      },
+      "returnReason": {
+        "$ref": "#/components/schemas/ReturnReason"
+      },
+      "orderLines": {
+        "type": "array",
+        "description": "Order line items.",
+        "items": {
+          "$ref": "#/components/schemas/LineItem"
+        }
+      },
+      "trackingNumber": {
+        "$ref": "#/components/schemas/TrackingNumber"
+      },
+      "originalTrackingNumber": {
+        "$ref": "#/components/schemas/TrackingNumber"
+      },
+      "status": {
+        "$ref": "#/components/schemas/ReturnStatus"
+      },
+      "createdAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "expiresAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "deliveredAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "organizationName": {
+        "type": "string",
+        "description": "Organization (shop/brand) display name."
+      },
+      "description": {
+        "type": "string",
+        "description": "Customer's message describing the return reason."
+      },
+      "parcelSize": {
+        "type": "string",
+        "description": "Size of the return parcel (A, B, C, D).",
+        "example": "A"
+      },
+      "returnAddress": {
+        "type": "string",
+        "description": "Return address for sending the product back."
+      },
+      "returnMethod": {
+        "$ref": "#/components/schemas/ReturnMethod"
+      },
+      "source": {
+        "$ref": "#/components/schemas/ReturnSource"
+      }
+    }
+  },
+  "components/schemas/ReturnListResponseV2": {
+    "type": "object",
+    "description": "Paginated list of returns",
+    "required": [
+      "items",
+      "page"
+    ],
+    "properties": {
+      "page": {
+        "$ref": "#/components/schemas/Page"
+      },
+      "items": {
+        "type": "array",
+        "description": "Returns for the current page.",
+        "items": {
+          "$ref": "#/components/schemas/ReturnListItem"
+        }
+      }
+    }
+  },
+  "components/schemas/ReturnOrder": {
+    "type": "object",
+    "description": "Order financial summary for the return. Detail endpoint only.",
+    "properties": {
+      "orderId": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/StringIdentifier"
+          }
+        ],
+        "description": "Merchant's order identifier."
+      },
+      "orderCreated": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "orderValue": {
+        "$ref": "#/components/schemas/Money"
+      },
+      "shippingCost": {
+        "$ref": "#/components/schemas/MoneyNonNegative"
+      },
+      "totalOrderValue": {
+        "$ref": "#/components/schemas/Money"
+      }
+    }
+  },
+  "components/schemas/ReturnDetails": {
+    "type": "object",
+    "description": "Return return details.\n\nNote: unlike [ReturnListItem], this shape has no `returnReason` - the returns-processor detail endpoint\ndoes not carry it - and instead exposes detail-only refund/order fields.",
+    "required": [
+      "id",
+      "orderId",
+      "client",
+      "orderLines",
+      "status",
+      "createdAt"
+    ],
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "orderId": {
+        "$ref": "#/components/schemas/StringIdentifier"
+      },
+      "client": {
+        "$ref": "#/components/schemas/Client"
+      },
+      "displayId": {
+        "type": "string",
+        "description": "Human-readable identifier for customer communication. Null for legacy records."
+      },
+      "orderLines": {
+        "type": "array",
+        "description": "Order line items.",
+        "items": {
+          "$ref": "#/components/schemas/LineItem"
+        }
+      },
+      "trackingNumber": {
+        "$ref": "#/components/schemas/TrackingNumber"
+      },
+      "originalTrackingNumber": {
+        "$ref": "#/components/schemas/TrackingNumber"
+      },
+      "status": {
+        "$ref": "#/components/schemas/ReturnStatus"
+      },
+      "createdAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "expiresAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "deliveredAt": {
+        "$ref": "#/components/schemas/GenericDateTime"
+      },
+      "organizationName": {
+        "type": "string",
+        "description": "Organization (shop/brand) display name."
+      },
+      "description": {
+        "type": "string",
+        "description": "Customer's message describing the return reason."
+      },
+      "parcelSize": {
+        "type": "string",
+        "description": "Size of the return parcel (A, B, C, D).",
+        "example": "A"
+      },
+      "returnAddress": {
+        "type": "string",
+        "description": "Return address for sending the product back."
+      },
+      "returnMethod": {
+        "$ref": "#/components/schemas/ReturnMethod"
+      },
+      "source": {
+        "$ref": "#/components/schemas/ReturnSource"
+      },
+      "rejectReason": {
+        "type": "string",
+        "description": "Localized rejection reason (per Accept-Language)."
+      },
+      "refundId": {
+        "$ref": "#/components/schemas/UuidIdentifier"
+      },
+      "refundPaymentStatus": {
+        "$ref": "#/components/schemas/RefundPaymentStatus"
+      },
+      "refundAmount": {
+        "$ref": "#/components/schemas/Money"
+      },
+      "remainingRefundAmount": {
+        "$ref": "#/components/schemas/MoneyNonNegative"
+      },
+      "order": {
+        "$ref": "#/components/schemas/ReturnOrder"
+      }
+    }
+  },
+  "components/schemas/AcceptReturnRequest": {
+    "type": "object",
+    "description": "Accept a return and create a refund for the given amount.",
+    "required": [
+      "refundAmount"
+    ],
+    "properties": {
+      "refundAmount": {
+        "$ref": "#/components/schemas/Money"
+      }
+    }
+  },
+  "components/schemas/AcceptReturnResponse": {
+    "type": "object",
+    "properties": {
+      "refundId": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Identifier of the created refund.",
+        "example": "723e4567-e89b-12d3-a456-426614174006"
+      }
+    }
+  },
+  "components/schemas/RejectReturnRequest": {
+    "type": "object",
+    "description": "Reject a return with a reason id.",
+    "required": [
+      "rejectReasonId"
+    ],
+    "properties": {
+      "rejectReasonId": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Reject reason id from GET /v2/dictionaries/return-reject-reasons.",
+        "example": "123e4567-e89b-12d3-a456-426614174000"
+      }
+    }
+  },
+  "components/schemas/DictionaryEntry": {
+    "type": "object",
+    "description": "Localized dictionary entry returned by the public API.",
+    "required": [
+      "id",
+      "code"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier of the dictionary entry.",
+        "format": "uuid"
+      },
+      "code": {
+        "type": "string",
+        "description": "Stable dictionary code."
+      },
+      "description": {
+        "type": "string",
+        "description": "Localized description based on Accept-Language header."
+      }
+    },
+    "example": {
+      "id": "123e4567-e89b-12d3-a456-426614174000",
+      "code": "PRODUCT_DAMAGED",
+      "description": "The product is damaged"
+    }
+  },
+  "input_227": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_228": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_229": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_230": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "default": 1,
+    "maximum": 10
+  },
+  "input_231": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_232": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_233": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "default": 1,
+    "maximum": 10
+  },
+  "input_234": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_235": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_236": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_237": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_238": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/OfferStatus"
+    }
+  },
+  "input_239": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "maximum": 30,
+    "default": 10
+  },
+  "input_240": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "default": 0
+  },
+  "input_241": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/OfferSort"
+    }
+  },
+  "input_242": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_243": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_244": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_245": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_246": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_247": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_248": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/OfferPricePatchItem"
+    }
+  },
+  "input_249": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_250": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_251": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/OfferStockPatchItem"
+    }
+  },
+  "input_252": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_253": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_254": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_255": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_256": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_257": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_258": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_259": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_260": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_261": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_262": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_263": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_264": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_265": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_266": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_267": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_268": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_269": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_270": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "maximum": 30,
+    "default": 10
+  },
+  "input_271": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "default": 0
+  },
+  "input_272": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_273": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_274": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_275": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_276": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_277": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_278": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_279": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_280": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_281": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_282": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_283": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_284": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_285": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_286": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_287": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_288": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_289": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_290": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_291": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_292": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_293": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_294": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_295": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_296": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_297": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e54"
+  },
+  "input_298": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/OfferEventType"
+    }
+  },
+  "input_299": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "maximum": 1000,
+    "default": 100
+  },
+  "input_300": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_301": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_302": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "maximum": 30,
+    "default": 10
+  },
+  "input_303": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "default": 0
+  },
+  "input_304": {
+    "type": "string"
+  },
+  "input_305": {
+    "type": "string"
+  },
+  "input_306": {
+    "type": "string"
+  },
+  "input_307": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_308": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_309": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_310": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "maximum": 30,
+    "default": 10
+  },
+  "input_311": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "default": 0
+  },
+  "input_312": {
+    "type": "array",
+    "maxItems": 100,
+    "items": {
+      "$ref": "#/components/schemas/UuidIdentifier"
+    }
+  },
+  "input_313": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_314": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_315": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_316": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_317": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e67"
+  },
+  "input_318": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_319": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_320": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_321": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_322": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "maximum": 30,
+    "default": 10
+  },
+  "input_323": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "default": 0
+  },
+  "input_324": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_325": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_326": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_327": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_328": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/OrderStatus"
+    }
+  },
+  "input_329": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/OrderPaymentStatus"
+    }
+  },
+  "input_330": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "maximum": 30,
+    "default": 10
+  },
+  "input_331": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "default": 0
+  },
+  "input_332": {
+    "type": "array",
+    "maxItems": 3,
+    "items": {
+      "$ref": "#/components/schemas/OrderSort"
+    }
+  },
+  "input_333": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_334": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_335": {
+    "type": "string",
+    "example": "example-d8ec11ce"
+  },
+  "input_336": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_337": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_338": {
+    "type": "string",
+    "example": "example-d8ec11ce"
+  },
+  "input_339": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_340": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_341": {
+    "type": "string",
+    "example": "example-d8ec11ce"
+  },
+  "input_342": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_343": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_344": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_345": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_346": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_347": {
+    "type": "string",
+    "format": "uuid",
+    "example": "d8ec11ce-12ba-4fb7-be9a-249e679f4e54"
+  },
+  "input_348": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/OrderEventType"
+    }
+  },
+  "input_349": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "maximum": 1000,
+    "default": 100
+  },
+  "input_350": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_351": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_352": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_353": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_354": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/ReturnStatus"
+    }
+  },
+  "input_355": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "maximum": 30,
+    "default": 10
+  },
+  "input_356": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "default": 0
+  },
+  "input_357": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_358": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_359": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_360": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_361": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_362": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_363": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_364": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_365": {
+    "type": "string",
+    "example": "example-d8ec11ce"
+  },
+  "input_366": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/ReturnStatus"
+    }
+  },
+  "input_367": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "maximum": 30,
+    "default": 10
+  },
+  "input_368": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "default": 0
+  },
+  "input_369": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_370": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_371": {
+    "type": "string",
+    "example": "example-d8ec11ce"
+  },
+  "input_372": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_373": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_374": {
+    "type": "string"
+  },
+  "input_375": {
+    "type": "string"
+  },
+  "input_376": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/ResolutionQuery"
+    }
+  },
+  "input_377": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/RequestedClaimState"
+    }
+  },
+  "input_378": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "maximum": 30,
+    "default": 10
+  },
+  "input_379": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "default": 0
+  },
+  "input_380": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/ClaimSort"
+    }
+  },
+  "input_381": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_382": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_383": {
+    "type": "string",
+    "example": "example-d8ec11ce"
+  },
+  "input_384": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_385": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_386": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_387": {
+    "type": "string",
+    "example": "example-d8ec11ce"
+  },
+  "input_388": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_389": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_390": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_391": {
+    "type": "string",
+    "example": "example-d8ec11ce"
+  },
+  "input_392": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_393": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_394": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_395": {
+    "type": "string",
+    "example": "example-d8ec11ce"
+  },
+  "input_396": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_397": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_398": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_399": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_400": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/RefundPaymentStatus"
+    }
+  },
+  "input_401": {
+    "allOf": [
+      {
+        "$ref": "#/components/schemas/GenericDateTime"
+      }
+    ],
+    "description": "Start of the submission date range (inclusive)."
+  },
+  "input_402": {
+    "allOf": [
+      {
+        "$ref": "#/components/schemas/GenericDateTime"
+      }
+    ],
+    "description": "End of the submission date range (inclusive)."
+  },
+  "input_403": {
+    "type": "string",
+    "example": "ORD-2025-12345"
+  },
+  "input_404": {
+    "type": "string",
+    "format": "uuid",
+    "example": "423e4567-e89b-12d3-a456-426614174001"
+  },
+  "input_405": {
+    "type": "string",
+    "example": "123456789"
+  },
+  "input_406": {
+    "type": "string",
+    "format": "email",
+    "example": "john@example.com"
+  },
+  "input_407": {
+    "type": "string",
+    "example": "423e4567-e89b-12d3-a456-426614174001"
+  },
+  "input_408": {
+    "type": "string",
+    "example": "RF-ORDER123-1"
+  },
+  "input_409": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 1,
+    "maximum": 30,
+    "default": 10
+  },
+  "input_410": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "default": 0
+  },
+  "input_411": {
+    "type": "string",
+    "enum": [
+      "ASC",
+      "DESC"
+    ],
+    "default": "DESC"
+  },
+  "input_412": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_413": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_414": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_415": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_416": {
+    "type": "string",
+    "example": "example-d8ec11ce"
+  },
+  "input_417": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_418": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_419": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_420": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_421": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_422": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_423": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_424": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_425": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_426": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_427": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/ReturnStatus"
+    }
+  },
+  "input_428": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "maximum": 30,
+    "default": 10
+  },
+  "input_429": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "default": 0
+  },
+  "input_430": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_431": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_432": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_433": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_434": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_435": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_436": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_437": {
+    "type": "string",
+    "format": "uuid"
+  },
+  "input_438": {
+    "type": "string",
+    "example": "example-d8ec11ce"
+  },
+  "input_439": {
+    "type": "array",
+    "items": {
+      "$ref": "#/components/schemas/ReturnStatus"
+    }
+  },
+  "input_440": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "maximum": 30,
+    "default": 10
+  },
+  "input_441": {
+    "type": "integer",
+    "format": "int32",
+    "minimum": 0,
+    "default": 0
+  },
+  "input_442": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  },
+  "input_443": {
+    "type": "string",
+    "nullable": true,
+    "enum": [
+      "pl",
+      "en",
+      null
+    ]
+  }
+}

@@ -1,0 +1,1189 @@
+{
+  "scope": "metadata of source/docs/tests/tools; exclusions in report",
+  "files": [
+    {
+      "path": ".aider.chat.history.md",
+      "bytes": 18281
+    },
+    {
+      "path": ".aider.input.history",
+      "bytes": 4757
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 190
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 5233
+    },
+    {
+      "path": "AGENT_KNOWLEDGE_OMS.md",
+      "bytes": 734
+    },
+    {
+      "path": "ALIEXPRESS_MCP.md",
+      "bytes": 7384
+    },
+    {
+      "path": "ALLEGRO_MCP.md",
+      "bytes": 4477
+    },
+    {
+      "path": "CHATWOOT_MCP.md",
+      "bytes": 2039
+    },
+    {
+      "path": "EMAG_MCP.md",
+      "bytes": 7347
+    },
+    {
+      "path": "EMPIK_KATALOG_PLAN.md",
+      "bytes": 5855
+    },
+    {
+      "path": "EMPIK_MCP.md",
+      "bytes": 6631
+    },
+    {
+      "path": "ERLI_MCP.md",
+      "bytes": 4054
+    },
+    {
+      "path": "KATALOG_INSTRUKCJA.md",
+      "bytes": 8021
+    },
+    {
+      "path": "MEDIAEXPERT_MCP.md",
+      "bytes": 3507
+    },
+    {
+      "path": "PROJECT_MAP.txt",
+      "bytes": 4394406
+    },
+    {
+      "path": "Przeanalizuj",
+      "bytes": 0
+    },
+    {
+      "path": "README.md",
+      "bytes": 5658
+    },
+    {
+      "path": "TODO_AGENT.md",
+      "bytes": 849
+    },
+    {
+      "path": "VONHALSKY_MCP.md",
+      "bytes": 4082
+    },
+    {
+      "path": "WERYFIKACJA_KATALOG.md",
+      "bytes": 1893
+    },
+    {
+      "path": "allegro-mcp.ps1",
+      "bytes": 281
+    },
+    {
+      "path": "connect-onoplus.ps1",
+      "bytes": 608
+    },
+    {
+      "path": "empik.ps1",
+      "bytes": 171
+    },
+    {
+      "path": "głównych",
+      "bytes": 0
+    },
+    {
+      "path": "modułów",
+      "bytes": 0
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 226
+    },
+    {
+      "path": "strukturę",
+      "bytes": 0
+    },
+    {
+      "path": "zmiany Antigravity.md",
+      "bytes": 13433
+    },
+    {
+      "path": "admin_panel/README.md",
+      "bytes": 4593
+    },
+    {
+      "path": "admin_panel/Uruchom-OMS.cmd",
+      "bytes": 153
+    },
+    {
+      "path": "admin_panel/__init__.py",
+      "bytes": 52
+    },
+    {
+      "path": "admin_panel/__main__.py",
+      "bytes": 33
+    },
+    {
+      "path": "admin_panel/catalog.py",
+      "bytes": 3143
+    },
+    {
+      "path": "admin_panel/check_margins.mjs",
+      "bytes": 3430
+    },
+    {
+      "path": "admin_panel/herdr.py",
+      "bytes": 7415
+    },
+    {
+      "path": "admin_panel/install_herdr.py",
+      "bytes": 1684
+    },
+    {
+      "path": "admin_panel/margins.py",
+      "bytes": 10151
+    },
+    {
+      "path": "admin_panel/migrate_margin_ui.py",
+      "bytes": 5296
+    },
+    {
+      "path": "admin_panel/server.py",
+      "bytes": 9798
+    },
+    {
+      "path": "admin_panel/start.ps1",
+      "bytes": 1405
+    },
+    {
+      "path": "admin_panel/store.py",
+      "bytes": 2084
+    },
+    {
+      "path": "admin_panel/static/app.js",
+      "bytes": 15653
+    },
+    {
+      "path": "admin_panel/static/index.html",
+      "bytes": 9505
+    },
+    {
+      "path": "admin_panel/static/landscape.svg",
+      "bytes": 1580
+    },
+    {
+      "path": "admin_panel/static/margins.css",
+      "bytes": 13616
+    },
+    {
+      "path": "admin_panel/static/margins.fragment.html",
+      "bytes": 5128
+    },
+    {
+      "path": "admin_panel/static/margins.js",
+      "bytes": 39450
+    },
+    {
+      "path": "admin_panel/static/style.css",
+      "bytes": 17183
+    },
+    {
+      "path": "aliexpress_mcp/__init__.py",
+      "bytes": 74
+    },
+    {
+      "path": "aliexpress_mcp/__main__.py",
+      "bytes": 559
+    },
+    {
+      "path": "aliexpress_mcp/core.py",
+      "bytes": 19242
+    },
+    {
+      "path": "aliexpress_mcp/server.py",
+      "bytes": 4611
+    },
+    {
+      "path": "allegro_mcp/__init__.py",
+      "bytes": 51
+    },
+    {
+      "path": "allegro_mcp/__main__.py",
+      "bytes": 4553
+    },
+    {
+      "path": "allegro_mcp/copy_offer.py",
+      "bytes": 8139
+    },
+    {
+      "path": "allegro_mcp/core.py",
+      "bytes": 11785
+    },
+    {
+      "path": "allegro_mcp/enrich.py",
+      "bytes": 4656
+    },
+    {
+      "path": "allegro_mcp/export.py",
+      "bytes": 17079
+    },
+    {
+      "path": "allegro_mcp/report.py",
+      "bytes": 10693
+    },
+    {
+      "path": "allegro_mcp/requirements.txt",
+      "bytes": 108
+    },
+    {
+      "path": "allegro_mcp/sales.py",
+      "bytes": 6003
+    },
+    {
+      "path": "allegro_mcp/sales_report.py",
+      "bytes": 8135
+    },
+    {
+      "path": "allegro_mcp/shipping_export.py",
+      "bytes": 8923
+    },
+    {
+      "path": "assets/product-content/README.md",
+      "bytes": 1672
+    },
+    {
+      "path": "assets/product-content/index.json",
+      "bytes": 15055
+    },
+    {
+      "path": "assets/product-content/products/ono_plus/1171-8719128117874/originals/catalog-reference-2026-11-19.jpg",
+      "bytes": 114206
+    },
+    {
+      "path": "assets/product-content/products/ono_plus/1171-8719128117874/originals/user-2026-11-19-cola-classic.png",
+      "bytes": 202164
+    },
+    {
+      "path": "assets/product-content/products/ono_plus/1184-5905255360655/originals/catalog-reference-2026-11-19.jpg",
+      "bytes": 201119
+    },
+    {
+      "path": "assets/product-content/products/ono_plus/1184-5905255360655/originals/user-2026-11-19-fuse-black-single.png",
+      "bytes": 75359
+    },
+    {
+      "path": "assets/product-content/products/ono_plus/1382-8718692615717/originals/catalog-reference-2026-11-19.jpg",
+      "bytes": 162839
+    },
+    {
+      "path": "assets/product-content/products/ono_plus/1382-8718692615717/originals/user-2026-11-19-orange-mango.png",
+      "bytes": 249438
+    },
+    {
+      "path": "assets/product-content/products/ono_plus/1383-8719128117867/originals/catalog-reference-2026-11-19.jpg",
+      "bytes": 162957
+    },
+    {
+      "path": "assets/product-content/products/ono_plus/1383-8719128117867/originals/user-2026-11-19-lemon-lime.png",
+      "bytes": 347400
+    },
+    {
+      "path": "assets/product-content/products/ono_plus/1471-7290113763784/originals/catalog-reference-2026-11-19.jpg",
+      "bytes": 194569
+    },
+    {
+      "path": "assets/product-content/products/ono_plus/1530-8718692615816/originals/catalog-reference-2026-11-19.jpg",
+      "bytes": 162628
+    },
+    {
+      "path": "assets/product-content/products/ono_plus/1530-8718692615816/originals/user-2026-11-19-xtreme-energy.png",
+      "bytes": 260408
+    },
+    {
+      "path": "assets/product-content/products/unmatched/little-heroes-fox/originals/user-2026-11-19-little-heroes-fox.png",
+      "bytes": 94881
+    },
+    {
+      "path": "assets/product-content/products/unmatched/little-heroes-raccoon/originals/user-2026-11-19-little-heroes-raccoon.png",
+      "bytes": 90992
+    },
+    {
+      "path": "assets/product-content/products/unmatched/pepsi-zero-pepsi-mirinda-trio/originals/user-2026-11-19-pepsi-zero-pepsi-mirinda-trio.png",
+      "bytes": 258435
+    },
+    {
+      "path": "assets/product-content/products/unmatched/two-cylinders-cropped/originals/user-2026-11-19-two-cylinders-cropped.png",
+      "bytes": 113456
+    },
+    {
+      "path": "assets/product-content/references/2026-11-19-uklad-opisu.png",
+      "bytes": 1988945
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/01-zestaw-v2.png",
+      "bytes": 1350196
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/01-zestaw.png",
+      "bytes": 1414316
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/02-terra.png",
+      "bytes": 358592
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/03-cylinder.png",
+      "bytes": 458268
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/04-dwie-fuse.png",
+      "bytes": 543168
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/05-cztery-koncentraty-v2.png",
+      "bytes": 1457712
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/05-cztery-koncentraty.png",
+      "bytes": 1588240
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/06-separator.png",
+      "bytes": 581486
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/concentrates-v2-qa.json",
+      "bytes": 572
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/content-v2.json",
+      "bytes": 11468
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/content.json",
+      "bytes": 11462
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/fotolister-upload-v2.json",
+      "bytes": 2537
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/fotolister-upload.json",
+      "bytes": 2531
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/kontrola-grafik.jpg",
+      "bytes": 231350
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/kontrola-koncentratow-v2.jpg",
+      "bytes": 218861
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/lemon-bottom-inspect.png",
+      "bytes": 85489
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/local-qa.json",
+      "bytes": 2083
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/podglad.html",
+      "bytes": 11027
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/product-before.json",
+      "bytes": 3966
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/research-sources.json",
+      "bytes": 1057
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/sections-ready-v2.json",
+      "bytes": 13843
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/sections-ready.json",
+      "bytes": 13843
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/sources.json",
+      "bytes": 8687
+    },
+    {
+      "path": "assets/product-content/sets/ono_plus/2234/real-photos-2026-11-19/originals/user-2026-11-19-terra-two-bottles-one-cylinder.png",
+      "bytes": 155002
+    },
+    {
+      "path": "assets/product-content/standards/INSTRUKCJA_I_DWA_PRZYKLADY.md",
+      "bytes": 39151
+    },
+    {
+      "path": "assets/product-content/standards/STANDARD_ZDJEC_PRODUKTOWYCH.md",
+      "bytes": 10030
+    },
+    {
+      "path": "assets/product-content/standards/sources.json",
+      "bytes": 1206
+    },
+    {
+      "path": "chatwoot/.gitignore",
+      "bytes": 15
+    },
+    {
+      "path": "chatwoot/AGENTS.md",
+      "bytes": 667
+    },
+    {
+      "path": "chatwoot/ODPOWIEDZI.md",
+      "bytes": 4647
+    },
+    {
+      "path": "chatwoot/README.md",
+      "bytes": 4947
+    },
+    {
+      "path": "chatwoot/compose.yaml",
+      "bytes": 2642
+    },
+    {
+      "path": "chatwoot/outbound.py",
+      "bytes": 12038
+    },
+    {
+      "path": "chatwoot/outbound_worker.py",
+      "bytes": 6443
+    },
+    {
+      "path": "chatwoot/provision_marketplaces.py",
+      "bytes": 5667
+    },
+    {
+      "path": "chatwoot/start-outbound.ps1",
+      "bytes": 1203
+    },
+    {
+      "path": "chatwoot/sync_marketplaces.py",
+      "bytes": 52445
+    },
+    {
+      "path": "chatwoot/verify_outbound.rb",
+      "bytes": 8312
+    },
+    {
+      "path": "chatwoot/verify_saved_views.rb",
+      "bytes": 5826
+    },
+    {
+      "path": "chatwoot/extensions/marketplace_import.rb",
+      "bytes": 6142
+    },
+    {
+      "path": "chatwoot/extensions/oms_outbound.rb",
+      "bytes": 5000
+    },
+    {
+      "path": "chatwoot/extensions/oms_saved_views.rb",
+      "bytes": 652
+    },
+    {
+      "path": "chatwoot/extensions/outbound_bridge.rb",
+      "bytes": 9169
+    },
+    {
+      "path": "chatwoot_mcp/__init__.py",
+      "bytes": 58
+    },
+    {
+      "path": "chatwoot_mcp/__main__.py",
+      "bytes": 1878
+    },
+    {
+      "path": "chatwoot_mcp/client.py",
+      "bytes": 5677
+    },
+    {
+      "path": "chatwoot_mcp/server.py",
+      "bytes": 1480
+    },
+    {
+      "path": "docs/AGENTS_RESEARCH_2026-11-19.md",
+      "bytes": 14627
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 3055
+    },
+    {
+      "path": "docs/CONTEXT_GUARDIAN.md",
+      "bytes": 3211
+    },
+    {
+      "path": "docs/DATA_AND_ARTIFACTS.md",
+      "bytes": 1829
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "bytes": 2428
+    },
+    {
+      "path": "docs/INTEGRATIONS.md",
+      "bytes": 2055
+    },
+    {
+      "path": "docs/PROJECT_MAP.md",
+      "bytes": 5109
+    },
+    {
+      "path": "docs/SELLASIST_UNIVERSAL_DESCRIPTION.md",
+      "bytes": 8421
+    },
+    {
+      "path": "docs/fakturownia/API.md",
+      "bytes": 124234
+    },
+    {
+      "path": "docs/fakturownia/README.md",
+      "bytes": 2663
+    },
+    {
+      "path": "docs/fakturownia/repository.json",
+      "bytes": 16947
+    },
+    {
+      "path": "docs/fakturownia/source-commit.json",
+      "bytes": 18189
+    },
+    {
+      "path": "emag_mcp/__init__.py",
+      "bytes": 72
+    },
+    {
+      "path": "emag_mcp/__main__.py",
+      "bytes": 535
+    },
+    {
+      "path": "emag_mcp/build_registry.py",
+      "bytes": 1334
+    },
+    {
+      "path": "emag_mcp/config.py",
+      "bytes": 2420
+    },
+    {
+      "path": "emag_mcp/gateway.py",
+      "bytes": 11962
+    },
+    {
+      "path": "emag_mcp/registry.json",
+      "bytes": 230952
+    },
+    {
+      "path": "emag_mcp/server.py",
+      "bytes": 2986
+    },
+    {
+      "path": "empik_mcp/__init__.py",
+      "bytes": 67
+    },
+    {
+      "path": "empik_mcp/__main__.py",
+      "bytes": 633
+    },
+    {
+      "path": "empik_mcp/build_registry.py",
+      "bytes": 3990
+    },
+    {
+      "path": "empik_mcp/config.py",
+      "bytes": 2055
+    },
+    {
+      "path": "empik_mcp/gateway.py",
+      "bytes": 23833
+    },
+    {
+      "path": "empik_mcp/operations.json",
+      "bytes": 387696
+    },
+    {
+      "path": "empik_mcp/schemas.json",
+      "bytes": 1069860
+    },
+    {
+      "path": "empik_mcp/server.py",
+      "bytes": 4103
+    },
+    {
+      "path": "erli_mcp/__init__.py",
+      "bytes": 0
+    },
+    {
+      "path": "erli_mcp/__main__.py",
+      "bytes": 1126
+    },
+    {
+      "path": "erli_mcp/config.py",
+      "bytes": 2380
+    },
+    {
+      "path": "erli_mcp/gateway.py",
+      "bytes": 13520
+    },
+    {
+      "path": "erli_mcp/registry.json",
+      "bytes": 762502
+    },
+    {
+      "path": "erli_mcp/server.py",
+      "bytes": 3517
+    },
+    {
+      "path": "mediaexpert_mcp/__init__.py",
+      "bytes": 52
+    },
+    {
+      "path": "mediaexpert_mcp/__main__.py",
+      "bytes": 1540
+    },
+    {
+      "path": "mediaexpert_mcp/config.py",
+      "bytes": 2976
+    },
+    {
+      "path": "mediaexpert_mcp/gateway.py",
+      "bytes": 2508
+    },
+    {
+      "path": "mediaexpert_mcp/server.py",
+      "bytes": 4260
+    },
+    {
+      "path": "oms_empik/AGENTS.md",
+      "bytes": 577
+    },
+    {
+      "path": "oms_empik/__init__.py",
+      "bytes": 58
+    },
+    {
+      "path": "oms_empik/__main__.py",
+      "bytes": 81
+    },
+    {
+      "path": "oms_empik/catalog.py",
+      "bytes": 8915
+    },
+    {
+      "path": "oms_empik/catalog_cli.py",
+      "bytes": 9501
+    },
+    {
+      "path": "oms_empik/catalog_mapping.py",
+      "bytes": 2839
+    },
+    {
+      "path": "oms_empik/catalog_validation.py",
+      "bytes": 8281
+    },
+    {
+      "path": "oms_empik/catalog_workflow.py",
+      "bytes": 7992
+    },
+    {
+      "path": "oms_empik/cli.py",
+      "bytes": 13725
+    },
+    {
+      "path": "oms_empik/config.py",
+      "bytes": 4360
+    },
+    {
+      "path": "oms_empik/empik.py",
+      "bytes": 12393
+    },
+    {
+      "path": "oms_empik/empik_mapping.py",
+      "bytes": 6378
+    },
+    {
+      "path": "oms_empik/empik_sync.py",
+      "bytes": 3713
+    },
+    {
+      "path": "oms_empik/http_client.py",
+      "bytes": 2256
+    },
+    {
+      "path": "oms_empik/sellasist.py",
+      "bytes": 5927
+    },
+    {
+      "path": "remote_chat/AGENTS.md",
+      "bytes": 663
+    },
+    {
+      "path": "remote_chat/README.md",
+      "bytes": 5962
+    },
+    {
+      "path": "remote_chat/__init__.py",
+      "bytes": 0
+    },
+    {
+      "path": "remote_chat/app.py",
+      "bytes": 9172
+    },
+    {
+      "path": "remote_chat/client.py",
+      "bytes": 29877
+    },
+    {
+      "path": "remote_chat/policy.py",
+      "bytes": 2818
+    },
+    {
+      "path": "remote_chat/requirements.txt",
+      "bytes": 64
+    },
+    {
+      "path": "remote_chat/start.ps1",
+      "bytes": 1065
+    },
+    {
+      "path": "remote_chat/tunnel.py",
+      "bytes": 1501
+    },
+    {
+      "path": "remote_chat/static/app.js",
+      "bytes": 3958
+    },
+    {
+      "path": "remote_chat/static/approvals.js",
+      "bytes": 2819
+    },
+    {
+      "path": "remote_chat/static/index.html",
+      "bytes": 1586
+    },
+    {
+      "path": "remote_chat/static/login.html",
+      "bytes": 952
+    },
+    {
+      "path": "remote_chat/static/login.js",
+      "bytes": 583
+    },
+    {
+      "path": "remote_chat/static/style.css",
+      "bytes": 4313
+    },
+    {
+      "path": "remote_chat/tests/fake_server.py",
+      "bytes": 2526
+    },
+    {
+      "path": "remote_chat/tests/test_policy.py",
+      "bytes": 2344
+    },
+    {
+      "path": "remote_chat/tests/test_remote.py",
+      "bytes": 4594
+    },
+    {
+      "path": "sellasist_mcp/AGENTS.md",
+      "bytes": 583
+    },
+    {
+      "path": "sellasist_mcp/__init__.py",
+      "bytes": 54
+    },
+    {
+      "path": "sellasist_mcp/__main__.py",
+      "bytes": 300
+    },
+    {
+      "path": "sellasist_mcp/core.py",
+      "bytes": 3582
+    },
+    {
+      "path": "sellasist_mcp/server.py",
+      "bytes": 1079
+    },
+    {
+      "path": "temu_mcp/__init__.py",
+      "bytes": 73
+    },
+    {
+      "path": "temu_mcp/secure_store.py",
+      "bytes": 2907
+    },
+    {
+      "path": "tests/AGENTS.md",
+      "bytes": 596
+    },
+    {
+      "path": "tests/__init__.py",
+      "bytes": 0
+    },
+    {
+      "path": "tests/test_admin_margins.py",
+      "bytes": 4789
+    },
+    {
+      "path": "tests/test_admin_panel.py",
+      "bytes": 6945
+    },
+    {
+      "path": "tests/test_aliexpress_mcp.py",
+      "bytes": 7033
+    },
+    {
+      "path": "tests/test_allegro_export.py",
+      "bytes": 2724
+    },
+    {
+      "path": "tests/test_allegro_mcp.py",
+      "bytes": 7560
+    },
+    {
+      "path": "tests/test_allegro_price_agent.py",
+      "bytes": 1667
+    },
+    {
+      "path": "tests/test_allegro_price_chatgpt.py",
+      "bytes": 3382
+    },
+    {
+      "path": "tests/test_allegro_price_extension.cjs",
+      "bytes": 9243
+    },
+    {
+      "path": "tests/test_allegro_price_extension.py",
+      "bytes": 7582
+    },
+    {
+      "path": "tests/test_allegro_price_panel.py",
+      "bytes": 7102
+    },
+    {
+      "path": "tests/test_allegro_sales.py",
+      "bytes": 1929
+    },
+    {
+      "path": "tests/test_catalog.py",
+      "bytes": 13671
+    },
+    {
+      "path": "tests/test_chatwoot_mcp.py",
+      "bytes": 3622
+    },
+    {
+      "path": "tests/test_chatwoot_outbound.py",
+      "bytes": 11453
+    },
+    {
+      "path": "tests/test_context_guardian.py",
+      "bytes": 1911
+    },
+    {
+      "path": "tests/test_emag_mcp.py",
+      "bytes": 5952
+    },
+    {
+      "path": "tests/test_empik.py",
+      "bytes": 8131
+    },
+    {
+      "path": "tests/test_empik_mcp.py",
+      "bytes": 7522
+    },
+    {
+      "path": "tests/test_erli_mcp.py",
+      "bytes": 7685
+    },
+    {
+      "path": "tests/test_mediaexpert_mcp.py",
+      "bytes": 4663
+    },
+    {
+      "path": "tests/test_temu_secure_store.py",
+      "bytes": 1772
+    },
+    {
+      "path": "tests/test_vonhalsky_mcp.py",
+      "bytes": 8387
+    },
+    {
+      "path": "tools/AGENTS.md",
+      "bytes": 623
+    },
+    {
+      "path": "tools/Dokoncz-kopie-Codex.cmd",
+      "bytes": 128
+    },
+    {
+      "path": "tools/Dokoncz-kopie-przegladarek.cmd",
+      "bytes": 146
+    },
+    {
+      "path": "tools/INSTALACJA-I-ODTWORZENIE.md",
+      "bytes": 5107
+    },
+    {
+      "path": "tools/Przywroc-Codex.cmd",
+      "bytes": 189
+    },
+    {
+      "path": "tools/Przywroc-klucze.cmd",
+      "bytes": 519
+    },
+    {
+      "path": "tools/Przywroc-pliki.cmd",
+      "bytes": 98
+    },
+    {
+      "path": "tools/Przywroc-pliki.ps1",
+      "bytes": 2322
+    },
+    {
+      "path": "tools/audit_duplicate_sets.py",
+      "bytes": 1975
+    },
+    {
+      "path": "tools/audit_emag_hu_collect.py",
+      "bytes": 3319
+    },
+    {
+      "path": "tools/audit_emag_hu_sellasist.py",
+      "bytes": 2224
+    },
+    {
+      "path": "tools/audit_led_expert_analyze.py",
+      "bytes": 14769
+    },
+    {
+      "path": "tools/audit_led_expert_collect.py",
+      "bytes": 3152
+    },
+    {
+      "path": "tools/audit_led_expert_report.py",
+      "bytes": 22161
+    },
+    {
+      "path": "tools/audit_remaining_duplicates.py",
+      "bytes": 1847
+    },
+    {
+      "path": "tools/check_oms_mcp.py",
+      "bytes": 2426
+    },
+    {
+      "path": "tools/context_guardian.py",
+      "bytes": 3524
+    },
+    {
+      "path": "tools/fix_two_sets.py",
+      "bytes": 2045
+    },
+    {
+      "path": "tools/mark_confirmed_four_pairs.py",
+      "bytes": 2681
+    },
+    {
+      "path": "tools/mark_duplicate_candidates.py",
+      "bytes": 2646
+    },
+    {
+      "path": "tools/mark_remaining_candidates.py",
+      "bytes": 2749
+    },
+    {
+      "path": "tools/rebind_confirmed_bottle.py",
+      "bytes": 3752
+    },
+    {
+      "path": "tools/rebind_pepsi_duplicate_pair.py",
+      "bytes": 3743
+    },
+    {
+      "path": "tools/rebind_three_duplicate_pairs.py",
+      "bytes": 3713
+    },
+    {
+      "path": "tools/rebind_two_duplicate_pairs.py",
+      "bytes": 3765
+    },
+    {
+      "path": "tools/reinstall_backup.py",
+      "bytes": 5244
+    },
+    {
+      "path": "tools/reinstall_browser_sync.py",
+      "bytes": 1590
+    },
+    {
+      "path": "tools/reinstall_credentials.py",
+      "bytes": 4100
+    },
+    {
+      "path": "tools/reinstall_docker.py",
+      "bytes": 4996
+    },
+    {
+      "path": "tools/reinstall_final_sync.py",
+      "bytes": 2416
+    },
+    {
+      "path": "tools/reinstall_rebase_codex.py",
+      "bytes": 3241
+    },
+    {
+      "path": "tools/reinstall_restore_volumes.py",
+      "bytes": 2286
+    },
+    {
+      "path": "tools/reinstall_verify.py",
+      "bytes": 3205
+    },
+    {
+      "path": "tools/temu_encryption_proof.py",
+      "bytes": 4198
+    },
+    {
+      "path": "tools/aliexpress_status_router/INSTRUKCJA.txt",
+      "bytes": 2370
+    },
+    {
+      "path": "tools/aliexpress_status_router/manage.ps1",
+      "bytes": 1410
+    },
+    {
+      "path": "tools/aliexpress_status_router/router.py",
+      "bytes": 11041
+    },
+    {
+      "path": "tools/aliexpress_status_router/test_router.py",
+      "bytes": 3765
+    },
+    {
+      "path": "tools/allegro_price_agent/PANEL.md",
+      "bytes": 12832
+    },
+    {
+      "path": "tools/allegro_price_agent/README.md",
+      "bytes": 3644
+    },
+    {
+      "path": "tools/allegro_price_agent/Uruchom-panel.cmd",
+      "bytes": 187
+    },
+    {
+      "path": "tools/allegro_price_agent/__init__.py",
+      "bytes": 74
+    },
+    {
+      "path": "tools/allegro_price_agent/__main__.py",
+      "bytes": 5051
+    },
+    {
+      "path": "tools/allegro_price_agent/agent_queue.py",
+      "bytes": 7114
+    },
+    {
+      "path": "tools/allegro_price_agent/api_bridge.py",
+      "bytes": 4307
+    },
+    {
+      "path": "tools/allegro_price_agent/build_extension.py",
+      "bytes": 1157
+    },
+    {
+      "path": "tools/allegro_price_agent/build_preview.py",
+      "bytes": 3513
+    },
+    {
+      "path": "tools/allegro_price_agent/extract.js",
+      "bytes": 4182
+    },
+    {
+      "path": "tools/allegro_price_agent/panel.py",
+      "bytes": 33510
+    },
+    {
+      "path": "tools/allegro_price_agent/requirements.txt",
+      "bytes": 20
+    },
+    {
+      "path": "tools/allegro_price_agent/start.ps1",
+      "bytes": 732
+    },
+    {
+      "path": "tools/allegro_price_agent/chrome_extension/background.js",
+      "bytes": 11034
+    },
+    {
+      "path": "tools/allegro_price_agent/chrome_extension/manifest.json",
+      "bytes": 510
+    },
+    {
+      "path": "tools/allegro_price_agent/chrome_extension/popup.css",
+      "bytes": 645
+    },
+    {
+      "path": "tools/allegro_price_agent/chrome_extension/popup.html",
+      "bytes": 1215
+    },
+    {
+      "path": "tools/allegro_price_agent/chrome_extension/popup.js",
+      "bytes": 1206
+    },
+    {
+      "path": "tools/allegro_price_agent/static/app.js",
+      "bytes": 19731
+    },
+    {
+      "path": "tools/allegro_price_agent/static/index.html",
+      "bytes": 5220
+    },
+    {
+      "path": "tools/allegro_price_agent/static/style.css",
+      "bytes": 12525
+    },
+    {
+      "path": "vonhalsky_mcp/__init__.py",
+      "bytes": 0
+    },
+    {
+      "path": "vonhalsky_mcp/__main__.py",
+      "bytes": 1276
+    },
+    {
+      "path": "vonhalsky_mcp/config.py",
+      "bytes": 4245
+    },
+    {
+      "path": "vonhalsky_mcp/gateway.py",
+      "bytes": 7046
+    },
+    {
+      "path": "vonhalsky_mcp/operations.json",
+      "bytes": 206705
+    },
+    {
+      "path": "vonhalsky_mcp/schemas.json",
+      "bytes": 153222
+    },
+    {
+      "path": "vonhalsky_mcp/server.py",
+      "bytes": 4247
+    }
+  ]
+}

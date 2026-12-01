@@ -1,0 +1,7 @@
+{
+  "criterion": "Czy cala butelke wolno myc w zmywarce?",
+  "offers": [
+    {"id": "EXAMPLE-001", "description": "Nakretka nadaje sie do zmywarki. Brak informacji o butelce."},
+    {"id": "EXAMPLE-002", "description": "Butelke nalezy myc wylacznie recznie."}
+  ]
+}

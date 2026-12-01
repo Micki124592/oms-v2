@@ -1,0 +1,8 @@
+{
+  "expected_total": 4,
+  "expected_pages": 2,
+  "pages": [
+    {"page": 0, "ids": ["001", "002"], "error": null},
+    {"page": 1, "ids": ["003", "004"], "error": "synthetic HTTP 503"}
+  ]
+}
