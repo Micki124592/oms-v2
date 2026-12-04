@@ -16,3 +16,7 @@ Nie kopiowano starych danych, raportów, tokenów ani sesji.
 Zachowuj eksporty źródłowe. Ignorowanie przez Git nie szyfruje danych.
 
 Gdy dostępna jest poprzednia instalacja, plany kanałów zachowują dotychczasowe katalogi data/*_mcp. Lokalizację stanu usług opisuje [podmapa usług](maps/services.md).
+
+## Prywatność w Git
+
+Katalogi `data/`, `outputs/`, `sites/`, załączniki oraz biblioteka roboczych zdjęć i zestawów pozostają lokalne i są wykluczone z Git. Nie dodawaj ich z `git add -f`. Przykłady do repozytorium muszą być syntetyczne. Raporty mogą zawierać dane firmowe lub dane klientów; nie zapisuj w nich tokenów, cookies ani kluczy.

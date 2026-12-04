@@ -9,7 +9,7 @@ Wejście: [mapa OMS](../AGENTS.md). Nie odtwarzaj procedury od zera i nie szukaj
 - Docelowe pole: **Uniwersalny opis, datacell_id=14**. Nie zapisuj opisu do Długiego opisu (13).
 - Wzorzec treści z dwoma przykładami: [lokalna kopia instrukcji](../assets/product-content/standards/INSTRUKCJA_I_DWA_PRZYKLADY.md).
 - Instrukcja zdjęć użytkownika: [STANDARD_ZDJEC_PRODUKTOWYCH.md](../assets/product-content/standards/STANDARD_ZDJEC_PRODUKTOWYCH.md).
-- Wizualny wzór układu: [referencja](../assets/product-content/references/2026-11-19-uklad-opisu.png). To wzór wyglądu, nie skład aktualnego zestawu.
+- Wizualny wzór układu: lokalna referencja `assets/product-content/references/2026-11-19-uklad-opisu.png` (prywatny plik poza Git). To wzór wyglądu, nie skład aktualnego zestawu.
 - Pochodzenie i sumy kontrolne kopii: [manifest](../assets/product-content/standards/sources.json).
 - Biblioteka zdjęć składników: [zasady i indeks](../assets/product-content/README.md).
 

@@ -15,3 +15,19 @@ dist/
 *.key
 *.pem
 *.pfx
+
+# Private operational data and generated artifacts
+/data/
+/outputs/
+/sites/
+/.codex-attachments/
+/graphify-out/
+/assets/product-content/products/
+/assets/product-content/sets/
+/assets/product-content/index.json
+/assets/product-content/references/
+/chatwoot/ui/menu-*.jpg
+*.p12
+*.sqlite
+*.sqlite3
+*.db

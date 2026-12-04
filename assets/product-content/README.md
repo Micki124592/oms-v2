@@ -13,4 +13,4 @@ Przy dodawaniu pliku zapisuj panel, ID produktu, EAN, SKU, nazwę, model/kolor/p
 
 Nowy materiał użytkownika kopiuj z załącznika do `originals/` przed dalszą obróbką. Deduplikuj po SHA-256; różne ujęcia zachowuj osobno. Numerów ID nie przenoś automatycznie między panelami. Zdjęcie montażu zestawu nie zastępuje źródłowego zdjęcia składnika.
 
-Pliki w tej bibliotece nie leżą w ignorowanym `data/`. Są lokalnie zachowane i widoczne dla Git; samo ich utworzenie nie oznacza commitu, zdalnej synchronizacji ani dodatkowej kopii bezpieczeństwa.
+Robocze katalogi `products/`, `sets/`, `references/` oraz `index.json` są prywatne, lokalne i wykluczone z Git. W repozytorium pozostają instrukcje i standardy. Lokalne zachowanie pliku nie oznacza dodatkowej kopii bezpieczeństwa.
